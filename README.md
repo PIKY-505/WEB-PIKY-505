@@ -11,7 +11,7 @@ A high-performance personal portfolio web application showcasing IT projects, ce
 - **React 19**: Component architecture and stateful UI workflows.
 - **Vite**: Next-generation frontend tooling and development server with Hot Module Replacement (HMR).
 - **Three.js & @react-three/fiber**: Hardware-accelerated 3D shaders, particle fields, and interactive WebGL canvas backgrounds.
-- **Framer Motion & GSAP**: Smooth modal transitions, spring animations, and staggered menu dynamics.
+- **Framer Motion**: Smooth modal transitions and spring animations.
 - **Zustand**: Lightweight global state management for theme selection and modal navigation.
 - **Sass (SCSS)**: Modular, maintainable styling structure.
 
@@ -23,7 +23,7 @@ src/
 ├── components/
 │   ├── Backgrounds/         # WebGL/Three.js interactive 3D background controllers
 │   ├── Portfolio/           # Projects, Certificates, Resume, and Visual Theme selector
-│   └── UI/                  # Dock, StaggeredMenu, LoadingScreen, BackgroundCustomizer
+│   └── UI/                  # Dock, LoadingScreen, BackgroundCustomizer
 ├── store/                   # Zustand global store (useStore.js)
 └── styles/                  # SCSS stylesheets
 ```

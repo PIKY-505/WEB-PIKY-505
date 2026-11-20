@@ -32,33 +32,3 @@ body {
   height: 100vh;
 }
 
-/* Contenedores Principales */
-.system-root {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.canvas-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1; /* Fondo 3D */
-}
-
-.ui-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10; /* Interfaz por encima del WebGL */
-  pointer-events: none; /* Permite que el ratón interactúe con el Canvas si es necesario */
-}
-
-/* Habilita eventos de puntero solo en elementos interactivos */
-.ui-layer > * {
-  pointer-events: auto;
-}

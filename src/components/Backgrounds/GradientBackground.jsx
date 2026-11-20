@@ -30,7 +30,6 @@ const GradientBackground = ({
           // Centramos el eje de rotación
           transform: "translate(-50%, -50%)",
 
-          // Tu degradado original (De morado #8629b1 a rosa #f700ff)
           // Lo ponemos vertical (to bottom) porque al girar la caja, la dirección cambiará sola.
           background: `linear-gradient(to bottom, ${color1}, ${color2})`,
           // Animación de rotación suave e infinita

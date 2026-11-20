@@ -1,71 +1,83 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiAward, FiCheckCircle, FiExternalLink, FiCalendar, FiBookOpen } from "react-icons/fi";
+import { FiX, FiAward, FiEye, FiCalendar, FiBookOpen } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
+import DocViewer from "./DocViewer";
 import "../../styles/Portfolio.scss";
 
+// Each cert maps to watermarked previews in src/assets/docs (see scripts/build-docs.sh).
 const CERTIFICATES_DATA = [
   {
-    title: "Administración de Sistemas Informáticos en Red (ASIR)",
-    issuer: "Centro XTART",
-    year: "2024 - 2026",
-    category: "Formación Oficial",
-    description:
-      "Formación especializada en administración de sistemas operativos (Linux/Windows Server), gestión de servicios de red, seguridad informática, virtualización, bases de datos y arquitectura de infraestructuras.",
-    skills: ["Linux Server", "Redes & Protocolos", "Seguridad en Redes", "Virtualización", "Bash Scripting"],
+    title: "Fortinet Certified Fundamentals in Cybersecurity",
+    issuer: "Fortinet Training Institute",
+    year: "2026",
+    category: "Fortinet",
+    pages: ["fortinet-fcf"],
   },
   {
-    title: "Cisco Networking & Infrastructure Fundamentals",
+    title: "Introduction to the Threat Landscape 3.0",
+    issuer: "Fortinet Training Institute",
+    year: "2026",
+    category: "Fortinet",
+    pages: ["fortinet-threat-landscape"],
+  },
+  {
+    title: "Getting Started in Cybersecurity 3.0",
+    issuer: "Fortinet Training Institute",
+    year: "2026",
+    category: "Fortinet",
+    pages: ["fortinet-getting-started"],
+  },
+  {
+    title: "Technical Introduction to Cybersecurity 3.0",
+    issuer: "Fortinet Training Institute",
+    year: "2026",
+    category: "Fortinet",
+    pages: ["fortinet-technical-intro"],
+  },
+  {
+    title: "Introducción a la Ciberseguridad",
     issuer: "Cisco Networking Academy",
-    year: "2025",
-    category: "Redes & Comunicaciones",
-    description:
-      "Fundamentos de conmutación y enrutamiento, direccionamiento IPv4/IPv6, topologías de red, segmentación VLAN, configuración de routers y switches Cisco y resolución de incidencias en capa de enlace y red.",
-    skills: ["Cisco IOS", "VLANs", "Routing & Switching", "IPv4/IPv6", "Subnetting"],
+    year: "2026",
+    category: "Cisco",
+    pages: ["cisco-intro-cyber-es", "cisco-intro-cyber-en"],
   },
   {
-    title: "Linux Systems Administration & Security Hardening",
-    issuer: "Formación Especializada en Sistemas",
-    year: "2025",
-    category: "Sistemas & Seguridad",
-    description:
-      "Gestión de permisos, seguridad del kernel, cortafuegos (iptables/ufw), gestión de servicios systemd, automatización de tareas y directivas de seguridad en distribuciones Debian/Ubuntu y Red Hat.",
-    skills: ["Linux Hardening", "Systemd", "iptables/ufw", "SSH Security", "Permisos POSIX"],
+    title: "Fundamentos de Ciberseguridad I",
+    issuer: "Accenture · Learning to Earning",
+    year: "2026",
+    category: "Accenture",
+    pages: ["accenture-fundamentos-ciber"],
   },
   {
-    title: "Fundamentos de Ciberseguridad & Hacking Ético",
-    issuer: "Certificación en Seguridad Informática",
-    year: "2024",
-    category: "Ciberseguridad",
-    description:
-      "Metodologías de análisis de vulnerabilidades, auditorías de seguridad web (OWASP Top 10), resolución de retos en entornos CTF (Capture The Flag) y defensa contra vectores de ataque habituales.",
-    skills: ["OWASP Top 10", "CTF Challenges", "Análisis de Vulnerabilidades", "Criptografía Básica"],
+    title: "Information Security Through The Ages",
+    issuer: "Accenture",
+    year: "2026",
+    category: "Accenture",
+    pages: ["accenture-infosec-ages"],
   },
   {
-    title: "Desarrollo Frontend Moderno & WebGL",
-    issuer: "Certificación de Desarrollo Web",
-    year: "2024",
-    category: "Desarrollo Web",
-    description:
-      "Creación de aplicaciones web interactivas con React, frameworks de animación como Framer Motion y renderizado 3D acelerado por hardware mediante Three.js y WebGL.",
-    skills: ["React", "Three.js", "WebGL", "Framer Motion", "JavaScript ES6+"],
+    title: "Hack Hunters",
+    issuer: "Accenture",
+    year: "2026",
+    category: "Accenture",
+    pages: ["accenture-hack-hunters"],
   },
   {
-    title: "Docker & Containerization Essentials",
-    issuer: "DevOps Learning Path",
-    year: "2024",
-    category: "DevOps & Cloud",
-    description:
-      "Creación de imágenes optimizadas con Dockerfile, orquestación de servicios multicontenedor mediante Docker Compose, gestión de volúmenes persistentes y redes aisladas.",
-    skills: ["Docker", "Docker Compose", "Microservicios", "Aislamiento de Entornos"],
+    title: "When Harrie met Bari",
+    issuer: "Accenture",
+    year: "2026",
+    category: "Accenture",
+    pages: ["accenture-harrie-bari"],
   },
 ];
 
-const CATEGORIES = ["Todos", "Formación Oficial", "Redes & Comunicaciones", "Sistemas & Seguridad", "Ciberseguridad", "Desarrollo Web"];
+const CATEGORIES = ["Todos", "Fortinet", "Cisco", "Accenture"];
 
 export default function Certificates() {
   const { activeModal, closeModal } = useStore();
   const [selectedCategory, setSelectedCategory] = useState("Todos");
+  const [openDoc, setOpenDoc] = useState(null);
 
   const filteredCerts =
     selectedCategory === "Todos"
@@ -101,7 +113,7 @@ export default function Certificates() {
 
             <div className="modal-content">
               <p className="modal-intro">
-                Certificaciones, cursos y titulaciones académicas en administración de sistemas, ciberseguridad, redes y tecnologías web:
+                Certificaciones y cursos en ciberseguridad y redes. Vista previa protegida, sin descarga:
               </p>
 
               {/* Categorías */}
@@ -118,8 +130,8 @@ export default function Certificates() {
               </div>
 
               <div className="certificates-list">
-                {filteredCerts.map((cert, idx) => (
-                  <div key={idx} className="certificate-item">
+                {filteredCerts.map((cert) => (
+                  <div key={cert.title} className="certificate-item">
                     <div className="cert-badge-wrapper">
                       <FiAward className="cert-icon" />
                     </div>
@@ -139,22 +151,16 @@ export default function Certificates() {
                         {cert.issuer}
                       </p>
 
-                      <p className="cert-desc">{cert.description}</p>
-
-                      <div className="cert-skills">
-                        {cert.skills.map((skill, sIdx) => (
-                          <span key={sIdx} className="cert-skill-tag">
-                            <FiCheckCircle size={12} style={{ marginRight: 4 }} />
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
+                      <button className="doc-btn" onClick={() => setOpenDoc(cert)}>
+                        <FiEye /> Ver certificado
+                      </button>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           </motion.div>
+          <DocViewer doc={openDoc} onClose={() => setOpenDoc(null)} />
         </motion.div>
       )}
     </AnimatePresence>

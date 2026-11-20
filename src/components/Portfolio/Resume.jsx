@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiBriefcase, FiBook, FiCpu } from "react-icons/fi";
+import { FiX, FiBriefcase, FiBook, FiCpu, FiEye } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
+import DocViewer from "./DocViewer";
 import "../../styles/Portfolio.scss";
+
+const CV = { title: "Currículum Vitae", pages: ["cv-1", "cv-2"] };
 
 export default function Resume() {
   const { activeModal, closeModal } = useStore();
+  const [openDoc, setOpenDoc] = useState(null);
 
   return (
     <AnimatePresence>
@@ -45,6 +49,9 @@ export default function Resume() {
                   <p className="hero-bio">
                     Especializado en la administración y seguridad de infraestructuras Linux/redes, combinando rigor técnico en sistemas con el desarrollo de aplicaciones web interactivas y arquitecturas frontend modernas.
                   </p>
+                  <button className="doc-btn" onClick={() => setOpenDoc(CV)}>
+                    <FiEye /> Ver CV completo
+                  </button>
                 </div>
               </div>
 
@@ -132,6 +139,7 @@ export default function Resume() {
               </section>
             </div>
           </motion.div>
+          <DocViewer doc={openDoc} onClose={() => setOpenDoc(null)} />
         </motion.div>
       )}
     </AnimatePresence>

@@ -1,20 +1,17 @@
 import React, { useState, useEffect } from "react";
 import { useStore } from "./store/useStore";
 import BackgroundController from "./components/Backgrounds/BackgroundController";
-import StaggeredMenu from "./components/UI/StaggeredMenu";
 import { AnimatePresence, motion } from "framer-motion";
 import "./styles/main.scss";
 import BackgroundCustomizer from "./components/UI/BackgroundCustomizer";
 import Dock from "./components/UI/Dock";
 import LoadingScreen from "./components/UI/LoadingScreen";
-import MusicPlayer from "./components/UI/MusicPlayer";
 import {
   FiBriefcase,
   FiAward,
   FiUser,
   FiLayers,
   FiSliders,
-  FiMusic,
 } from "react-icons/fi";
 
 // Portfolio Modals
@@ -22,14 +19,6 @@ import Projects from "./components/Portfolio/Projects";
 import Resume from "./components/Portfolio/Resume";
 import Certificates from "./components/Portfolio/Certificates";
 import BackgroundSelector from "./components/Portfolio/BackgroundSelector";
-
-const menuItems = [
-  { id: "projects", label: "Proyectos", ariaLabel: "Ver Proyectos Personales" },
-  { id: "certificates", label: "Certificados", ariaLabel: "Ver Certificados y Cursos" },
-  { id: "resume", label: "Currículum", ariaLabel: "Ver Currículum y Experiencia" },
-  { id: "themes", label: "Temas Visuales", ariaLabel: "Selector de Fondos" },
-  { id: "customizer", label: "Ajustes de Fondo", ariaLabel: "Personalizar Fondo Activo" },
-];
 
 function App() {
   const {
@@ -40,8 +29,6 @@ function App() {
   } = useStore();
 
   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
-  const [showMusicPlayer, setShowMusicPlayer] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [floatingLinesConfig, setFloatingLinesConfig] = useState(null);
   const [lightPillarsConfig, setLightPillarsConfig] = useState(null);
@@ -69,19 +56,8 @@ function App() {
     setMetaTag("apple-mobile-web-app-status-bar-style", "black-translucent");
   }, []);
 
-  const handleMenuClick = (itemId) => {
-    if (itemId === "customizer") {
-      toggleBackgroundSettings();
-    } else if (itemId) {
-      openModal(itemId);
-      setShowBackgroundSettings(false);
-    }
-    setIsMenuOpen(false);
-  };
-
   const toggleBackgroundSettings = () => {
     if (!showBackgroundSettings) {
-      setIsMenuOpen(false);
       closeModal();
       setShowBackgroundSettings(true);
     } else {
@@ -95,7 +71,6 @@ function App() {
       label: "Proyectos",
       onClick: () => {
         openModal("projects");
-        setIsMenuOpen(false);
         setShowBackgroundSettings(false);
       },
     },
@@ -104,7 +79,6 @@ function App() {
       label: "Certificados",
       onClick: () => {
         openModal("certificates");
-        setIsMenuOpen(false);
         setShowBackgroundSettings(false);
       },
     },
@@ -113,7 +87,6 @@ function App() {
       label: "Currículum",
       onClick: () => {
         openModal("resume");
-        setIsMenuOpen(false);
         setShowBackgroundSettings(false);
       },
     },
@@ -122,7 +95,6 @@ function App() {
       label: "Temas Visuales",
       onClick: () => {
         openModal("themes");
-        setIsMenuOpen(false);
         setShowBackgroundSettings(false);
       },
     },
@@ -130,14 +102,6 @@ function App() {
       icon: <FiSliders size={22} />,
       label: "Ajustes de Fondo",
       onClick: toggleBackgroundSettings,
-    },
-    {
-      icon: <FiMusic size={22} />,
-      label: "Música",
-      onClick: () => {
-        setShowMusicPlayer((prev) => !prev);
-        setIsMenuOpen(false);
-      },
     },
   ];
 
@@ -242,27 +206,6 @@ function App() {
               )}
             </AnimatePresence>
 
-            {/* STAGGERED SIDE MENU */}
-            <StaggeredMenu
-              isOpen={isMenuOpen}
-              onToggle={(val) => {
-                setIsMenuOpen(val);
-                if (val) {
-                  setShowBackgroundSettings(false);
-                }
-              }}
-              items={menuItems}
-              isFixed={true}
-              position="right"
-              onItemClick={handleMenuClick}
-              colors={["#ffffff", "#aaaaaa", "#555555"]}
-              accentColor="#ffffff"
-              menuButtonColor="#ffffff"
-              openMenuButtonColor="#ffffff"
-              displayItemNumbering={true}
-              logoUrl={null}
-            />
-
             {/* PORTFOLIO SECTIONS */}
             <Projects />
             <Certificates />
@@ -319,12 +262,6 @@ function App() {
                   </motion.div>
                 )}
             </AnimatePresence>
-
-            {/* AMBIENT MUSIC PLAYER */}
-            <MusicPlayer
-              visible={showMusicPlayer}
-              onClose={() => setShowMusicPlayer(false)}
-            />
 
             {/* BOTTOM NAVIGATION DOCK */}
             <Dock
