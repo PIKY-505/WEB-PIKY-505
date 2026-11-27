@@ -30,6 +30,15 @@ const PROJECTS = [
     readme: "Agent-Bug-Bounty",
   },
   {
+    title: "Infraestructura Clínica Rehabia",
+    category: "Sistemas & Redes",
+    private: true,
+    description:
+      "Proyecto intermodular de 2º ASIR en equipo de tres: rediseño de la red de una clínica con cuatro sedes (VLSM y VLANs, firewall, DNS/DHCP, OpenLDAP, PostgreSQL conforme al RGPD, Samba, WireGuard y copias 3-2-1), desplegado en 14 contenedores Docker y en Raspberry Pi.",
+    tech: ["Docker", "VLAN / VLSM", "OpenLDAP", "PostgreSQL", "WireGuard", "BIND9"],
+    readme: "Proyecto-Intermodular-ASIR-2",
+  },
+  {
     title: "HOME-LAB",
     category: "Sistemas & Redes",
     private: true,
@@ -47,7 +56,7 @@ const PROJECTS = [
   },
   {
     title: "WEB-PIKY-505",
-    category: "Desarrollo Web",
+    category: "Desarrollo",
     description:
       "Este portfolio: React + Vite con fondos WebGL en tiempo real (Three.js y shaders propios), pantalla de carga tipo terminal con arte ASCII y visor protegido de CV y certificados.",
     tech: ["React", "Vite", "Three.js", "WebGL", "Framer Motion", "SCSS"],
@@ -57,7 +66,7 @@ const PROJECTS = [
   },
   {
     title: "Only Game",
-    category: "Desarrollo Web",
+    category: "Desarrollo",
     private: true,
     description:
       "Experiencia arcade que simula un sistema operativo web con minijuegos, tienda de cosméticos y estado persistente, manteniendo 60 FPS con Three.js y Framer Motion.",
@@ -65,8 +74,17 @@ const PROJECTS = [
     readme: "OnlyGame-2026",
   },
   {
+    title: "Calima Delivery",
+    category: "Desarrollo",
+    private: true,
+    description:
+      "Aplicación de consola en Python (proyecto intermodular, en equipo de tres) para gestionar pedidos de reparto: modo cliente con catálogo y carrito, y modo empresa con estados de pedido y estadísticas.",
+    tech: ["Python 3", "CLI", "Biblioteca estándar"],
+    readme: "Proyecto-Intermodular-Python-ASIR-2",
+  },
+  {
     title: "TROYANET",
-    category: "Desarrollo Web",
+    category: "Desarrollo",
     description:
       "Web estática para una convención de hacking: agenda, ponentes y retos, maquetada con CSS Grid avanzado y diseño responsive.",
     tech: ["HTML5", "CSS Grid", "Responsive"],
@@ -76,7 +94,7 @@ const PROJECTS = [
   },
   {
     title: "Red-XTART",
-    category: "Desarrollo Web",
+    category: "Desarrollo",
     description:
       "Web oficial simulada del centro XTART: HTML5 semántico estricto, metodología BEM y maquetación con Flexbox y CSS Grid.",
     tech: ["HTML5", "CSS3 BEM", "Flexbox", "CSS Grid"],
@@ -104,7 +122,7 @@ const PROJECTS = [
   },
 ];
 
-const CATEGORIES = ["Todos", "Ciberseguridad", "Sistemas & Redes", "Desarrollo Web"];
+const CATEGORIES = ["Todos", "Ciberseguridad", "Sistemas & Redes", "Desarrollo"];
 
 export default function Projects() {
   const { activeModal, closeModal } = useStore();
@@ -143,7 +161,7 @@ export default function Projects() {
 
             <div className="modal-content">
               <p className="modal-intro">
-                Proyectos personales y académicos de ciberseguridad, sistemas y desarrollo web. Los privados no tienen
+                Proyectos personales y académicos de ciberseguridad, sistemas y desarrollo. Los privados no tienen
                 repositorio público, pero puedes leer su README cuando está disponible.
               </p>
 
