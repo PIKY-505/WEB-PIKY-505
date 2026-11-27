@@ -91,7 +91,7 @@ npm run preview
 
 ## 🙏 Credits
 
-- Several backgrounds come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
+- Several backgrounds and the bottom navigation (PillNav, Magnet, ClickSpark, StarBorder in `src/components/UI/reactbits/`) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
 - ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---

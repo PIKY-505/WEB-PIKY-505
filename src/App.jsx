@@ -29,6 +29,7 @@ function App() {
   } = useStore();
 
   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
+  const [showHero, setShowHero] = useState(true);
 
   const [floatingLinesConfig, setFloatingLinesConfig] = useState(null);
   const [lightPillarsConfig, setLightPillarsConfig] = useState(null);
@@ -54,7 +55,8 @@ function App() {
 
   const dockItems = [
     {
-      icon: <FiBriefcase size={22} />,
+      id: "projects",
+      icon: <FiBriefcase size={16} />,
       label: "Proyectos",
       onClick: () => {
         openModal("projects");
@@ -62,7 +64,8 @@ function App() {
       },
     },
     {
-      icon: <FiAward size={22} />,
+      id: "certificates",
+      icon: <FiAward size={16} />,
       label: "Certificados",
       onClick: () => {
         openModal("certificates");
@@ -70,24 +73,27 @@ function App() {
       },
     },
     {
-      icon: <FiUser size={22} />,
-      label: "Currículum",
+      id: "resume",
+      icon: <FiUser size={16} />,
+      label: "CV",
       onClick: () => {
         openModal("resume");
         setShowBackgroundSettings(false);
       },
     },
     {
-      icon: <FiLayers size={22} />,
-      label: "Temas Visuales",
+      id: "themes",
+      icon: <FiLayers size={16} />,
+      label: "Temas",
       onClick: () => {
         openModal("themes");
         setShowBackgroundSettings(false);
       },
     },
     {
-      icon: <FiSliders size={22} />,
-      label: "Ajustes de Fondo",
+      id: "customizer",
+      icon: <FiSliders size={16} />,
+      label: "Ajustes",
       onClick: toggleBackgroundSettings,
     },
   ];
@@ -165,7 +171,7 @@ function App() {
 
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
             <AnimatePresence>
-              {!activeModal && !showBackgroundSettings && (
+              {showHero && !activeModal && !showBackgroundSettings && (
                 <div className="portfolio-hero-container">
                   <motion.div
                     className="portfolio-hero-banner"
@@ -265,9 +271,9 @@ function App() {
             {/* BOTTOM NAVIGATION DOCK */}
             <Dock
               items={dockItems}
-              panelHeight={60}
-              baseItemSize={45}
-              magnification={60}
+              activeId={activeModal || (showBackgroundSettings ? "customizer" : null)}
+              heroVisible={showHero}
+              onToggleHero={() => setShowHero((v) => !v)}
             />
           </motion.div>
         )}
