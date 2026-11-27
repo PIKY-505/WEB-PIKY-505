@@ -1,4 +1,3 @@
-// Shared by AsciiBackground (lazy chunk) and BackgroundCustomizer.
 // Slugs are file names in src/lib/ascii/pieces.
 export const ASCII_BG_PIECES = [
   { value: "wireframe-globe", label: "Globo wireframe" },

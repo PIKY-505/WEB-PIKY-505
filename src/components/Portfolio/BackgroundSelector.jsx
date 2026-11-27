@@ -46,6 +46,20 @@ const BACKGROUNDS = [
       "radial-gradient(circle at 35% 40%, #f4f4f5 0 14%, #52525b 15% 19%, transparent 20%), radial-gradient(circle at 68% 62%, #d4d4d8 0 11%, #3f3f46 12% 15%, transparent 16%), #0a0a0a",
   },
   {
+    id: "faultyterminal",
+    name: "Terminal Averiada",
+    description: "Monitor CRT con glifos que parpadean, estela bajo el cursor y glitch al hacer clic.",
+    previewColor:
+      "repeating-linear-gradient(to bottom, rgba(255,255,255,0.1) 0 1px, transparent 1px 4px), radial-gradient(ellipse at center, #27272a 0, #000 70%)",
+  },
+  {
+    id: "letterglitch",
+    name: "Glitch de Letras",
+    description: "Campo de caracteres que se revuelven y hacen glitch con el ratón.",
+    previewColor:
+      "repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, transparent 0 9px, #000 9px 12px), #0a0a0a",
+  },
+  {
     id: "ascii",
     name: "Arte ASCII",
     description: "Sólidos 3D en caracteres: globo, teseracto, donut y cubo.",

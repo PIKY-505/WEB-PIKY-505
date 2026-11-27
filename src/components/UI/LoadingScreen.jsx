@@ -8,9 +8,8 @@ import * as tesseract from "../../lib/ascii/pieces/tesseract.js";
 import * as globe from "../../lib/ascii/pieces/wireframe-globe.js";
 import * as holo from "../../lib/ascii/pieces/holo-grid-sphere.js";
 import * as cube from "../../lib/ascii/pieces/rotating-cube.js";
-import * as matrix from "../../lib/ascii/pieces/matrix-rain.js";
 
-const PIECES = [torus, tesseract, globe, holo, cube, matrix];
+const PIECES = [torus, tesseract, globe, holo, cube];
 
 // [tag, text]: tag "" = kernel line, otherwise a systemd-style status
 const BOOT_LOG = [

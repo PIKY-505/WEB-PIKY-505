@@ -40,6 +40,8 @@ function App() {
   const [hyperspeedConfig, setHyperspeedConfig] = useState(null);
   const [glassCoinsConfig, setGlassCoinsConfig] = useState(null);
   const [asciiConfig, setAsciiConfig] = useState(null);
+  const [faultyTerminalConfig, setFaultyTerminalConfig] = useState(null);
+  const [letterGlitchConfig, setLetterGlitchConfig] = useState(null);
 
   // --- MOBILE & VIEWPORT FIX ---
   useEffect(() => {
@@ -111,17 +113,17 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
 
-  // ~4.4 s on average: long enough to see the ASCII animation; skippable.
+  // ~3 s on average (plus a short "DONE" hold); skippable.
   useEffect(() => {
     const timer = setInterval(() => {
-      setProgress((prev) => Math.min(100, prev + Math.random() * 4 + 3));
-    }, 220);
+      setProgress((prev) => Math.min(100, prev + Math.random() * 4 + 5));
+    }, 200);
     return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
     if (progress < 100) return;
-    const t = setTimeout(() => setIsLoading(false), 700); // let "DONE" show
+    const t = setTimeout(() => setIsLoading(false), 500); // let "DONE" show
     return () => clearTimeout(t);
   }, [progress]);
 
@@ -174,6 +176,8 @@ function App() {
               hyperspeedConfig={hyperspeedConfig}
               glassCoinsConfig={glassCoinsConfig}
               asciiConfig={asciiConfig}
+              faultyTerminalConfig={faultyTerminalConfig}
+              letterGlitchConfig={letterGlitchConfig}
             />
 
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
@@ -231,6 +235,8 @@ function App() {
                   "hyperspeed",
                   "glasscoins",
                   "ascii",
+                  "faultyterminal",
+                  "letterglitch",
                 ].includes(activeBackground) && (
                   <motion.div
                     initial={{ opacity: 0, x: 50 }}
@@ -268,6 +274,10 @@ function App() {
                         setGlassCoinsConfig={setGlassCoinsConfig}
                         asciiConfig={asciiConfig}
                         setAsciiConfig={setAsciiConfig}
+                        faultyTerminalConfig={faultyTerminalConfig}
+                        setFaultyTerminalConfig={setFaultyTerminalConfig}
+                        letterGlitchConfig={letterGlitchConfig}
+                        setLetterGlitchConfig={setLetterGlitchConfig}
                       />
                     </div>
                   </motion.div>

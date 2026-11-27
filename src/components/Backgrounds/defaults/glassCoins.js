@@ -1,4 +1,3 @@
-// Shared by GlassCoins (lazy WebGL chunk) and BackgroundCustomizer, kept apart so the
 // customizer doesn't pull three.js into the main bundle.
 export const GLASS_COINS_PATTERNS = [
   { value: "stream", label: "Corriente" },

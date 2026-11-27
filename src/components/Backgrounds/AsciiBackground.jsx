@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import AsciiPlayer from "../UI/AsciiPlayer";
-import { DEFAULT_ASCII_CONFIG } from "./asciiDefaults";
+import { DEFAULT_ASCII_CONFIG } from "./defaults/ascii";
 
 // Each piece is its own small chunk, fetched when selected.
 const PIECE_MODULES = import.meta.glob("../../lib/ascii/pieces/*.js");

@@ -5,12 +5,78 @@ import "../../styles/BackgroundCustomizer.scss";
 import {
   DEFAULT_GLASS_COINS_CONFIG,
   GLASS_COINS_PATTERNS,
-} from "../Backgrounds/glassCoinsDefaults";
+} from "../Backgrounds/defaults/glassCoins";
 import {
   ASCII_BG_PIECES,
   ASCII_COLOR_MODES,
   DEFAULT_ASCII_CONFIG,
-} from "../Backgrounds/asciiDefaults";
+} from "../Backgrounds/defaults/ascii";
+import { DEFAULT_FAULTY_TERMINAL_CONFIG } from "../Backgrounds/defaults/faultyTerminal";
+import { DEFAULT_LETTER_GLITCH_CONFIG } from "../Backgrounds/defaults/letterGlitch";
+import { DEFAULT_FLOATING_LINES_CONFIG } from "../Backgrounds/defaults/floatingLines";
+import { DEFAULT_LIGHT_PILLARS_CONFIG } from "../Backgrounds/defaults/lightPillars";
+import { DEFAULT_BALLPIT_CONFIG } from "../Backgrounds/defaults/ballpit";
+import { DEFAULT_SILK_CONFIG } from "../Backgrounds/defaults/silk";
+import { DEFAULT_GALAXY_CONFIG } from "../Backgrounds/defaults/galaxy";
+import { DEFAULT_GRADIENT_CONFIG } from "../Backgrounds/defaults/gradient";
+import { DEFAULT_PIXEL_SNOW_CONFIG } from "../Backgrounds/defaults/pixelSnow";
+import { HYPERSPEED_PRESETS, DEFAULT_HYPERSPEED_CONFIG } from "../Backgrounds/defaults/hyperspeed";
+
+// Shared bits for the React Bits terminal backgrounds' panels
+const FT_SLIDERS = [
+  { key: "brightness", label: "Brillo", min: 0.1, max: 2, step: 0.05 },
+  { key: "timeScale", label: "Velocidad", min: 0, max: 2, step: 0.05 },
+  { key: "digitSize", label: "Tamaño de glifo", min: 0.5, max: 4, step: 0.1 },
+  { key: "curvature", label: "Curvatura CRT", min: 0, max: 0.6, step: 0.01 },
+  { key: "scanlineIntensity", label: "Scanlines", min: 0, max: 1, step: 0.05 },
+  { key: "glitchAmount", label: "Glitch", min: 0, max: 3, step: 0.05 },
+  { key: "flickerAmount", label: "Parpadeo", min: 0, max: 3, step: 0.05 },
+  { key: "glow", label: "Resplandor", min: 0, max: 3, step: 0.05 },
+  { key: "chromaticAberration", label: "Aberración cromática", min: 0, max: 3, step: 0.05 },
+];
+const LG_SLIDERS = [
+  { key: "fontSize", label: "Tamaño de letra", min: 8, max: 32, step: 1 },
+  { key: "density", label: "Densidad", min: 0, max: 1, step: 0.05 },
+  { key: "baseOpacity", label: "Opacidad base", min: 0, max: 1, step: 0.01 },
+  { key: "glitchAmount", label: "Glitch", min: 0, max: 1, step: 0.05 },
+  { key: "speed", label: "Velocidad", min: 0, max: 3, step: 0.05 },
+  { key: "flow", label: "Flujo", min: 0, max: 1, step: 0.05 },
+];
+
+function SliderList({ sliders, config, onChange }) {
+  return sliders.map(({ key, label, min, max, step }) => (
+    <React.Fragment key={key}>
+      <label>
+        {label} <span>{config[key]}</span>
+      </label>
+      <input
+        type="range"
+        aria-label={label}
+        min={min}
+        max={max}
+        step={step}
+        value={config[key]}
+        onChange={(e) => onChange(key, parseFloat(e.target.value))}
+      />
+    </React.Fragment>
+  ));
+}
+
+function OptionRow({ options, value, onChange }) {
+  return (
+    <div className="toggles-row">
+      {options.map(([v, label]) => (
+        <button
+          key={v}
+          className={`toggle-btn ${value === v ? "active" : ""}`}
+          aria-pressed={value === v}
+          onClick={() => onChange(v)}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 const PRESETS = [
   { name: "Neon", colors: ["#f700ff", "#bd71ff", "#29b1ff"] },
@@ -21,17 +87,6 @@ const PRESETS = [
 ];
 
 // --- DEFAULTS ---
-const DEFAULT_FL_CONFIG = {
-  colors: ["#ffffff", "#666666"],
-  count: 6,
-  distance: 5,
-  bendRadius: 5,
-  bendStrength: -0.5,
-  enabledWaves: ["top", "middle", "bottom"],
-  interactive: false,
-  amplitude: 1.0,
-  rainbow: false,
-};
 
 const QUALITY_OPTIONS = [
   { label: "Baja", value: "low" },
@@ -39,327 +94,39 @@ const QUALITY_OPTIONS = [
   { label: "Alta", value: "high" },
 ];
 
-const DEFAULT_LP_CONFIG = {
-  topColor: "#ffffff",
-  bottomColor: "#333333",
-  intensity: 1,
-  rotationSpeed: 0.3,
-  pillarWidth: 3,
-  pillarHeight: 0.4,
-  noiseIntensity: 0.5,
-  pillarRotation: 293,
-  interactive: false,
-  glowAmount: 0.002,
-  quality: "high",
-};
-
-const DEFAULT_BP_CONFIG = {
-  colors: ["#ffffff", "#aaaaaa", "#444444"],
-  count: 60,
-  gravity: 0.1,
-  friction: 0.995,
-  wallBounce: 0.9,
-  followCursor: false,
-  enableExplosion: false,
-};
-
-const DEFAULT_SILK_CONFIG = {
-  color: "#ffffff",
-  speed: 4,
-  scale: 1,
-  noiseIntensity: 1.5,
-  rotation: 0,
-};
-
-const DEFAULT_GALAXY_CONFIG = {
-  density: 1,
-  glowIntensity: 0.5,
-  saturation: 0,
-  hueShift: 0,
-  twinkleIntensity: 0.3,
-  rotationSpeed: 0.1,
-  starSpeed: 0.5,
-  speed: 0.5,
-  rainbow: false,
-  warp: false,
-};
-
-const DEFAULT_GRADIENT_CONFIG = {
-  color1: "#ffffff",
-  color2: "#050505",
-  speed: 20,
-};
-
-const DEFAULT_SNOW_CONFIG = {
-  color: "#ffffff",
-  flakeSize: 0.021,
-  minFlakeSize: 0.6,
-  pixelResolution: 800,
-  speed: 0.9,
-  density: 0.6,
-  direction: 100,
-  brightness: 1.5,
-  depthFade: 3,
-  farPlane: 10,
-  gamma: 0.4545,
-  variant: "snowflake",
-  rainbow: false,
-  storm: false,
-};
-
-export const HYPERSPEED_PRESETS = {
-  cyberpunk: {
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "turbulentDistortion",
-    length: 400,
-    roadWidth: 10,
-    islandWidth: 2,
-    lanesPerRoad: 3,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 20,
-    lightPairsPerRoadWay: 40,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.03, 400 * 0.2],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.8, 0.8],
-    carFloorSeparation: [0, 5],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0xffffff,
-      brokenLines: 0x666666,
-      leftCars: [0xffffff, 0xcccccc, 0xaaaaaa],
-      rightCars: [0xffffff, 0x888888, 0x444444],
-      sticks: 0xffffff,
-    },
-  },
-  akira: {
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "mountainDistortion",
-    length: 400,
-    roadWidth: 9,
-    islandWidth: 2,
-    lanesPerRoad: 3,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 50,
-    lightPairsPerRoadWay: 50,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.05, 400 * 0.15],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.2, 0.2],
-    carFloorSeparation: [0.05, 1],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0x131318,
-      brokenLines: 0x131318,
-      leftCars: [0xff102a, 0xeb383e, 0xff102a],
-      rightCars: [0xdadafa, 0xbebae3, 0x8f97e4],
-      sticks: 0xdadafa,
-    },
-  },
-  golden: {
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "deepDistortion",
-    length: 400,
-    roadWidth: 18,
-    islandWidth: 2,
-    lanesPerRoad: 3,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 50,
-    lightPairsPerRoadWay: 50,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.05, 400 * 0.15],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.2, 0.2],
-    carFloorSeparation: [0.05, 1],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0x131318,
-      brokenLines: 0x131318,
-      leftCars: [0xff322f, 0xa33010, 0xa81508],
-      rightCars: [0xfdfdf0, 0xf3dea0, 0xe2bb88],
-      sticks: 0xfdfdf0,
-    },
-  },
-  split: {
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "LongRaceDistortion",
-    length: 400,
-    roadWidth: 10,
-    islandWidth: 5,
-    lanesPerRoad: 2,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 50,
-    lightPairsPerRoadWay: 70,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.05, 400 * 0.15],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.2, 0.2],
-    carFloorSeparation: [0.05, 1],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0x131318,
-      brokenLines: 0x131318,
-      leftCars: [0xff5f73, 0xe74d60, 0xff102a],
-      rightCars: [0xa4e3e6, 0x80d1d4, 0x53c2c6],
-      sticks: 0xa4e3e6,
-    },
-  },
-  highway: {
-    onSpeedUp: () => {},
-    onSlowDown: () => {},
-    distortion: "turbulentDistortion",
-    length: 400,
-    roadWidth: 9,
-    islandWidth: 2,
-    lanesPerRoad: 3,
-    fov: 90,
-    fovSpeedUp: 150,
-    speedUp: 2,
-    carLightsFade: 0.4,
-    totalSideLightSticks: 50,
-    lightPairsPerRoadWay: 50,
-    shoulderLinesWidthPercentage: 0.05,
-    brokenLinesWidthPercentage: 0.1,
-    brokenLinesLengthPercentage: 0.5,
-    lightStickWidth: [0.12, 0.5],
-    lightStickHeight: [1.3, 1.7],
-    movingAwaySpeed: [60, 80],
-    movingCloserSpeed: [-120, -160],
-    carLightsLength: [400 * 0.05, 400 * 0.15],
-    carLightsRadius: [0.05, 0.14],
-    carWidthPercentage: [0.3, 0.5],
-    carShiftX: [-0.2, 0.2],
-    carFloorSeparation: [0.05, 1],
-    colors: {
-      roadColor: 0x080808,
-      islandColor: 0x0a0a0a,
-      background: 0x000000,
-      shoulderLines: 0x131318,
-      brokenLines: 0x131318,
-      leftCars: [0xdc5b20, 0xdca320, 0xdc2020],
-      rightCars: [0x334bf7, 0xe5e6ed, 0xbfc6f3],
-      sticks: 0xc5e8eb,
-    },
-  },
-};
-
+// Each *Config is null until first edited (then the defaults in
+// src/components/Backgrounds/defaults/ apply); the setters live in App.
 const BackgroundCustomizer = ({
   onClose,
-  floatingLinesConfig: propFlConfig,
-  setFloatingLinesConfig: propSetFlConfig,
-  lightPillarsConfig: propLpConfig,
-  setLightPillarsConfig: propSetLpConfig,
-  ballpitConfig: propBpConfig,
-  setBallpitConfig: propSetBpConfig,
-  silkConfig: propSilkConfig,
-  setSilkConfig: propSetSilkConfig,
-  galaxyConfig: propGalaxyConfig,
-  setGalaxyConfig: propSetGalaxyConfig,
-  gradientConfig: propGradientConfig,
-  setGradientConfig: propSetGradientConfig,
-  pixelSnowConfig: propPixelSnowConfig,
-  setPixelSnowConfig: propSetPixelSnowConfig,
-  hyperspeedConfig: propHyperspeedConfig,
-  setHyperspeedConfig: propSetHyperspeedConfig,
+  floatingLinesConfig,
+  setFloatingLinesConfig,
+  lightPillarsConfig,
+  setLightPillarsConfig,
+  ballpitConfig,
+  setBallpitConfig,
+  silkConfig,
+  setSilkConfig,
+  galaxyConfig,
+  setGalaxyConfig,
+  gradientConfig,
+  setGradientConfig,
+  pixelSnowConfig,
+  setPixelSnowConfig,
+  hyperspeedConfig,
+  setHyperspeedConfig,
   glassCoinsConfig,
   setGlassCoinsConfig,
   asciiConfig,
   setAsciiConfig,
+  faultyTerminalConfig,
+  setFaultyTerminalConfig,
+  letterGlitchConfig,
+  setLetterGlitchConfig,
 }) => {
-  // --- STORE ---
-  const {
-    activeBackground,
-    floatingLinesConfig: storeFlConfig,
-    setFloatingLinesConfig: storeSetFlConfig,
-    lightPillarsConfig: storeLpConfig,
-    setLightPillarsConfig: storeSetLpConfig,
-    ballpitConfig: storeBpConfig,
-    setBallpitConfig: storeSetBpConfig,
-    silkConfig: storeSilkConfig,
-    setSilkConfig: storeSetSilkConfig,
-    galaxyConfig: storeGalaxyConfig,
-    setGalaxyConfig: storeSetGalaxyConfig,
-    gradientConfig: storeGradientConfig,
-    setGradientConfig: storeSetGradientConfig,
-    pixelSnowConfig: storePixelSnowConfig,
-    setPixelSnowConfig: storeSetPixelSnowConfig,
-    hyperspeedConfig: storeHyperspeedConfig,
-    setHyperspeedConfig: storeSetHyperspeedConfig,
-  } = useStore();
-
-  // --- CONFIG RESOLUTION ---
-  const floatingLinesConfig = propFlConfig || storeFlConfig;
-  const setFloatingLinesConfig = propSetFlConfig || storeSetFlConfig;
-  const lightPillarsConfig = propLpConfig || storeLpConfig;
-  const setLightPillarsConfig = propSetLpConfig || storeSetLpConfig;
-  const ballpitConfig = propBpConfig || storeBpConfig;
-  const setBallpitConfig = propSetBpConfig || storeSetBpConfig;
-  const silkConfig = propSilkConfig || storeSilkConfig;
-  const setSilkConfig = propSetSilkConfig || storeSetSilkConfig;
-  const galaxyConfig = propGalaxyConfig || storeGalaxyConfig;
-  const setGalaxyConfig = propSetGalaxyConfig || storeSetGalaxyConfig;
-  const gradientConfig = propGradientConfig || storeGradientConfig;
-  const setGradientConfig = propSetGradientConfig || storeSetGradientConfig;
-  const pixelSnowConfig = propPixelSnowConfig || storePixelSnowConfig;
-  const setPixelSnowConfig = propSetPixelSnowConfig || storeSetPixelSnowConfig;
-  const hyperspeedConfig = propHyperspeedConfig || storeHyperspeedConfig;
-  const setHyperspeedConfig =
-    propSetHyperspeedConfig || storeSetHyperspeedConfig;
+  const { activeBackground } = useStore();
 
   // --- CONFIGURACIÓN FLOATING LINES ---
-  const flConfig = floatingLinesConfig || DEFAULT_FL_CONFIG;
+  const flConfig = floatingLinesConfig || DEFAULT_FLOATING_LINES_CONFIG;
 
   const updateFlConfig = (key, value) => {
     if (setFloatingLinesConfig) {
@@ -382,20 +149,16 @@ const BackgroundCustomizer = ({
   };
 
   // --- CONFIGURACIÓN LIGHT PILLARS ---
-  const lpConfig = lightPillarsConfig || DEFAULT_LP_CONFIG;
+  const lpConfig = lightPillarsConfig || DEFAULT_LIGHT_PILLARS_CONFIG;
 
   const updateLpConfig = (key, value) => {
     if (setLightPillarsConfig) {
       setLightPillarsConfig({ ...lpConfig, [key]: value });
-    } else {
-      console.warn(
-        "setLightPillarsConfig no está definido en el store. Asegúrate de agregarlo.",
-      );
     }
   };
 
   // --- CONFIGURACIÓN BALLPIT ---
-  const bpConfig = ballpitConfig || DEFAULT_BP_CONFIG;
+  const bpConfig = ballpitConfig || DEFAULT_BALLPIT_CONFIG;
 
   const updateBpConfig = (key, value) => {
     if (setBallpitConfig) {
@@ -437,7 +200,7 @@ const BackgroundCustomizer = ({
   };
 
   // --- CONFIGURACIÓN PIXEL SNOW ---
-  const psConfig = pixelSnowConfig || DEFAULT_SNOW_CONFIG;
+  const psConfig = pixelSnowConfig || DEFAULT_PIXEL_SNOW_CONFIG;
 
   const updatePixelSnowConfig = (key, value) => {
     if (setPixelSnowConfig) {
@@ -446,7 +209,7 @@ const BackgroundCustomizer = ({
   };
 
   // --- CONFIGURACIÓN HYPERSPEED ---
-  const hsConfig = hyperspeedConfig || HYPERSPEED_PRESETS.cyberpunk;
+  const hsConfig = hyperspeedConfig || DEFAULT_HYPERSPEED_CONFIG;
 
   const updateHyperspeedPreset = (presetKey) => {
     if (setHyperspeedConfig && HYPERSPEED_PRESETS[presetKey]) {
@@ -506,14 +269,22 @@ const BackgroundCustomizer = ({
     }
   };
 
+  // --- CONFIGURACIÓN FAULTY TERMINAL / LETTER GLITCH ---
+  const ftConfig = faultyTerminalConfig || DEFAULT_FAULTY_TERMINAL_CONFIG;
+  const updateFtConfig = (key, value) =>
+    setFaultyTerminalConfig?.({ ...ftConfig, [key]: value });
+  const lgConfig = letterGlitchConfig || DEFAULT_LETTER_GLITCH_CONFIG;
+  const updateLgConfig = (key, value) =>
+    setLetterGlitchConfig?.({ ...lgConfig, [key]: value });
+
   // --- RESET HANDLER ---
   const handleReset = () => {
     if (activeBackground === "floatinglines" && setFloatingLinesConfig) {
-      setFloatingLinesConfig(DEFAULT_FL_CONFIG);
+      setFloatingLinesConfig(DEFAULT_FLOATING_LINES_CONFIG);
     } else if (activeBackground === "lightpillars" && setLightPillarsConfig) {
-      setLightPillarsConfig(DEFAULT_LP_CONFIG);
+      setLightPillarsConfig(DEFAULT_LIGHT_PILLARS_CONFIG);
     } else if (activeBackground === "ballpit" && setBallpitConfig) {
-      setBallpitConfig(DEFAULT_BP_CONFIG);
+      setBallpitConfig(DEFAULT_BALLPIT_CONFIG);
     } else if (activeBackground === "silk" && setSilkConfig) {
       setSilkConfig(DEFAULT_SILK_CONFIG);
     } else if (activeBackground === "galaxy" && setGalaxyConfig) {
@@ -521,13 +292,17 @@ const BackgroundCustomizer = ({
     } else if (activeBackground === "gradient" && setGradientConfig) {
       setGradientConfig(DEFAULT_GRADIENT_CONFIG);
     } else if (activeBackground === "pixelsnow" && setPixelSnowConfig) {
-      setPixelSnowConfig(DEFAULT_SNOW_CONFIG);
+      setPixelSnowConfig(DEFAULT_PIXEL_SNOW_CONFIG);
     } else if (activeBackground === "hyperspeed" && setHyperspeedConfig) {
-      setHyperspeedConfig(HYPERSPEED_PRESETS.cyberpunk);
+      setHyperspeedConfig(DEFAULT_HYPERSPEED_CONFIG);
     } else if (activeBackground === "glasscoins" && setGlassCoinsConfig) {
       setGlassCoinsConfig(DEFAULT_GLASS_COINS_CONFIG);
     } else if (activeBackground === "ascii" && setAsciiConfig) {
       setAsciiConfig(DEFAULT_ASCII_CONFIG);
+    } else if (activeBackground === "faultyterminal" && setFaultyTerminalConfig) {
+      setFaultyTerminalConfig(DEFAULT_FAULTY_TERMINAL_CONFIG);
+    } else if (activeBackground === "letterglitch" && setLetterGlitchConfig) {
+      setLetterGlitchConfig(DEFAULT_LETTER_GLITCH_CONFIG);
     }
   };
 
@@ -1661,6 +1436,114 @@ const BackgroundCustomizer = ({
                 step="0.05"
                 value={asConfig.opacity}
                 onChange={(e) => updateAsciiConfig("opacity", parseFloat(e.target.value))}
+              />
+            </div>
+          </>
+        )}
+
+        {/* --- FAULTY TERMINAL UI --- */}
+        {activeBackground === "faultyterminal" && (
+          <>
+            <div className="section">
+              <label>Glifos</label>
+              <OptionRow
+                options={[
+                  ["characters", "Letras"],
+                  ["blocks", "Bloques"],
+                  ["dots", "Puntos"],
+                ]}
+                value={ftConfig.glyphs}
+                onChange={(v) => updateFtConfig("glyphs", v)}
+              />
+            </div>
+            <div className="section">
+              <label>Color</label>
+              <div className="color-pickers">
+                <div className="color-input-wrapper">
+                  <input
+                    type="color"
+                    aria-label="Color del terminal"
+                    value={ftConfig.tint}
+                    onChange={(e) => updateFtConfig("tint", e.target.value)}
+                  />
+                  <span className="hex-code">{ftConfig.tint}</span>
+                </div>
+              </div>
+            </div>
+            <div className="section">
+              <SliderList sliders={FT_SLIDERS} config={ftConfig} onChange={updateFtConfig} />
+            </div>
+            <div className="section">
+              <label>Al hacer clic</label>
+              <OptionRow
+                options={[
+                  ["glitch", "Glitch"],
+                  ["degauss", "Degauss"],
+                  ["none", "Nada"],
+                ]}
+                value={ftConfig.clickEffect}
+                onChange={(v) => updateFtConfig("clickEffect", v)}
+              />
+              <OptionRow
+                options={[[true, "Reaccionar al ratón"]]}
+                value={ftConfig.mouseReact}
+                onChange={() => updateFtConfig("mouseReact", !ftConfig.mouseReact)}
+              />
+            </div>
+          </>
+        )}
+
+        {/* --- LETTER GLITCH UI --- */}
+        {activeBackground === "letterglitch" && (
+          <>
+            <div className="section">
+              <label>Colores</label>
+              <div className="color-pickers">
+                {[
+                  ["baseColor", "Base"],
+                  [0, "Glitch 1"],
+                  [1, "Glitch 2"],
+                ].map(([k, name]) => {
+                  const value = typeof k === "number" ? lgConfig.glitchColors[k] : lgConfig[k];
+                  const set = (v) =>
+                    typeof k === "number"
+                      ? updateLgConfig(
+                          "glitchColors",
+                          lgConfig.glitchColors.map((c, i) => (i === k ? v : c)),
+                        )
+                      : updateLgConfig(k, v);
+                  return (
+                    <div key={name} className="color-input-wrapper">
+                      <input
+                        type="color"
+                        aria-label={`Color ${name}`}
+                        value={value}
+                        onChange={(e) => set(e.target.value)}
+                      />
+                      <span className="hex-code">{name}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="section">
+              <SliderList sliders={LG_SLIDERS} config={lgConfig} onChange={updateLgConfig} />
+            </div>
+            <div className="section">
+              <label>Al hacer clic</label>
+              <OptionRow
+                options={[
+                  ["tear", "Rasgar"],
+                  ["burst", "Estallido"],
+                  ["none", "Nada"],
+                ]}
+                value={lgConfig.clickEffect}
+                onChange={(v) => updateLgConfig("clickEffect", v)}
+              />
+              <OptionRow
+                options={[[true, "Reaccionar al ratón"]]}
+                value={lgConfig.interactive}
+                onChange={() => updateLgConfig("interactive", !lgConfig.interactive)}
               />
             </div>
           </>

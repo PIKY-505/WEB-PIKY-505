@@ -10,7 +10,7 @@ import {
   ChromaticAberrationEffect,
   ToneMappingEffect,
 } from "postprocessing";
-import { DEFAULT_GLASS_COINS_CONFIG } from "./glassCoinsDefaults";
+import { DEFAULT_GLASS_COINS_CONFIG } from "./defaults/glassCoins";
 
 const TAU = Math.PI * 2;
 const COIN_RADIUS = 3; // world radius per unit of `size`

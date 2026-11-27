@@ -12,124 +12,46 @@ const PixelSnow = lazy(() => import("./PixelSnow"));
 const Hyperspeed = lazy(() => import("./Hyperspeed"));
 const GlassCoins = lazy(() => import("./GlassCoins"));
 const AsciiBackground = lazy(() => import("./AsciiBackground"));
+const FaultyTerminal = lazy(() => import("./FaultyTerminal"));
+const LetterGlitch = lazy(() => import("./LetterGlitch"));
 import { AnimatePresence, motion } from "framer-motion";
+import { DEFAULT_FLOATING_LINES_CONFIG } from "./defaults/floatingLines";
+import { DEFAULT_LIGHT_PILLARS_CONFIG } from "./defaults/lightPillars";
+import { DEFAULT_BALLPIT_CONFIG } from "./defaults/ballpit";
+import { DEFAULT_SILK_CONFIG } from "./defaults/silk";
+import { DEFAULT_GALAXY_CONFIG } from "./defaults/galaxy";
+import { DEFAULT_GRADIENT_CONFIG } from "./defaults/gradient";
+import { DEFAULT_PIXEL_SNOW_CONFIG } from "./defaults/pixelSnow";
+import { DEFAULT_HYPERSPEED_CONFIG } from "./defaults/hyperspeed";
+import { DEFAULT_FAULTY_TERMINAL_CONFIG } from "./defaults/faultyTerminal";
+import { DEFAULT_LETTER_GLITCH_CONFIG } from "./defaults/letterGlitch";
 
+// Each *Config prop is null until the user touches the customizer; until then the
+// background's defaults (src/components/Backgrounds/defaults/) apply.
 const BackgroundController = ({
-  floatingLinesConfig: propFlConfig,
-  lightPillarsConfig: propLpConfig,
-  ballpitConfig: propBpConfig,
-  silkConfig: propSilkConfig,
-  galaxyConfig: propGalaxyConfig,
-  gradientConfig: propGradientConfig,
-  pixelSnowConfig: propPixelSnowConfig,
-  hyperspeedConfig: propHyperspeedConfig,
+  floatingLinesConfig,
+  lightPillarsConfig,
+  ballpitConfig,
+  silkConfig,
+  galaxyConfig,
+  gradientConfig,
+  pixelSnowConfig,
+  hyperspeedConfig,
   glassCoinsConfig,
   asciiConfig,
+  faultyTerminalConfig,
+  letterGlitchConfig,
 }) => {
-  // --- STORE CONFIG ---
-  const {
-    activeBackground,
-    floatingLinesConfig: storeFlConfig,
-    lightPillarsConfig: storeLpConfig,
-    ballpitConfig: storeBpConfig,
-    silkConfig: storeSilkConfig,
-    galaxyConfig: storeGalaxyConfig,
-    gradientConfig: storeGradientConfig,
-    pixelSnowConfig: storePixelSnowConfig,
-    hyperspeedConfig: storeHyperspeedConfig,
-  } = useStore();
+  const { activeBackground } = useStore();
 
-  // --- CONFIG RESOLUTION ---
-  const floatingLinesConfig = propFlConfig || storeFlConfig;
-  const lightPillarsConfig = propLpConfig || storeLpConfig;
-  const ballpitConfig = propBpConfig || storeBpConfig;
-  const silkConfig = propSilkConfig || storeSilkConfig;
-  const galaxyConfig = propGalaxyConfig || storeGalaxyConfig;
-  const gradientConfig = propGradientConfig || storeGradientConfig;
-  const pixelSnowConfig = propPixelSnowConfig || storePixelSnowConfig;
-  const hyperspeedConfig = propHyperspeedConfig || storeHyperspeedConfig;
-
-  // --- DEFAULTS ---
-  const flConfig = floatingLinesConfig || {
-    colors: ["#ffffff", "#666666"],
-    count: 6,
-    distance: 5,
-    bendRadius: 5,
-    bendStrength: -0.5,
-    enabledWaves: ["top", "middle", "bottom"],
-    interactive: false,
-    amplitude: 1.0,
-    rainbow: false,
-  };
-
-  const lpConfig = lightPillarsConfig || {
-    topColor: "#ffffff",
-    bottomColor: "#333333",
-    intensity: 1,
-    rotationSpeed: 0.3,
-    pillarWidth: 3,
-    pillarHeight: 0.4,
-    noiseIntensity: 0.5,
-    pillarRotation: 293,
-    interactive: false,
-    glowAmount: 0.002,
-    quality: "high",
-  };
-
-  const bpConfig = ballpitConfig || {
-    colors: ["#ffffff", "#aaaaaa", "#444444"],
-    count: 60,
-    gravity: 0.1,
-    friction: 0.995,
-    wallBounce: 0.9,
-    followCursor: false,
-    enableExplosion: false,
-    rainbow: false,
-  };
-
-  const sConfig = silkConfig || {
-    color: "#ffffff",
-    speed: 4,
-    scale: 1,
-    noiseIntensity: 1.5,
-    rotation: 0,
-  };
-
-  const gConfig = galaxyConfig || {
-    density: 1,
-    glowIntensity: 0.5,
-    saturation: 0,
-    hueShift: 0,
-    twinkleIntensity: 0.3,
-    rotationSpeed: 0.1,
-    starSpeed: 0.5,
-    speed: 0.5,
-    rainbow: false,
-    warp: false,
-  };
-
-  const gradConfig = gradientConfig || {
-    color1: "#ffffff",
-    color2: "#050505",
-    speed: 20,
-  };
-
-  const psConfig = pixelSnowConfig || {
-    color: "#ffffff",
-    flakeSize: 0.021,
-    minFlakeSize: 0.6,
-    pixelResolution: 800,
-    speed: 0.9,
-    density: 0.6,
-    direction: 100,
-    brightness: 1.5,
-    depthFade: 3,
-    farPlane: 100,
-    gamma: 0.4545,
-    variant: "snowflake",
-    rainbow: false,
-    storm: false,
-  };
+  const flConfig = floatingLinesConfig || DEFAULT_FLOATING_LINES_CONFIG;
+  const lpConfig = lightPillarsConfig || DEFAULT_LIGHT_PILLARS_CONFIG;
+  const bpConfig = ballpitConfig || DEFAULT_BALLPIT_CONFIG;
+  const sConfig = silkConfig || DEFAULT_SILK_CONFIG;
+  const gConfig = galaxyConfig || DEFAULT_GALAXY_CONFIG;
+  const gradConfig = gradientConfig || DEFAULT_GRADIENT_CONFIG;
+  const psConfig = pixelSnowConfig || DEFAULT_PIXEL_SNOW_CONFIG;
+  const hsConfig = hyperspeedConfig || DEFAULT_HYPERSPEED_CONFIG;
 
   return (
     <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
@@ -326,6 +248,34 @@ const BackgroundController = ({
             </motion.div>
           )}
 
+          {/* --- FAULTYTERMINAL --- */}
+          {activeBackground === "faultyterminal" && (
+            <motion.div
+              key="faultyterminal"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              style={{ position: "absolute", inset: 0, background: "#000" }}
+            >
+              <FaultyTerminal {...DEFAULT_FAULTY_TERMINAL_CONFIG} {...faultyTerminalConfig} />
+            </motion.div>
+          )}
+
+          {/* --- LETTERGLITCH --- */}
+          {activeBackground === "letterglitch" && (
+            <motion.div
+              key="letterglitch"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              style={{ position: "absolute", inset: 0, background: "#000" }}
+            >
+              <LetterGlitch {...DEFAULT_LETTER_GLITCH_CONFIG} {...letterGlitchConfig} />
+            </motion.div>
+          )}
+
           {/* --- HYPERSPEED --- */}
           {activeBackground === "hyperspeed" && (
             <motion.div
@@ -336,7 +286,7 @@ const BackgroundController = ({
               transition={{ duration: 1 }}
               style={{ position: "absolute", inset: 0, background: "#000" }}
             >
-              <Hyperspeed effectOptions={hyperspeedConfig} />
+              <Hyperspeed effectOptions={hsConfig} />
             </motion.div>
           )}
         </AnimatePresence>

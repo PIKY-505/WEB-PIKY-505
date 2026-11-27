@@ -1,13 +1,13 @@
 {
   "name": "web-piky-505",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "Este repositorio contiene mi portfolio web personal donde expongo mis proyectos, experiencia y certificados.",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
@@ -21,19 +21,19 @@
   },
   "homepage": "https://github.com/PIKY-505/WEB-PIKY-505#readme",
   "dependencies": {
-    "@react-three/fiber": "^9.6.1",
-    "framer-motion": "^13.0.0",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^13.5.1",
     "ogl": "^1.0.11",
-    "postprocessing": "^6.39.4",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "sass": "^1.102.0",
+    "sass": "^1.108.2",
     "three": "^0.185.1",
-    "zustand": "^5.0.14"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.0.3",
-    "vite": "^8.1.5"
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.3.8"
   }
 }

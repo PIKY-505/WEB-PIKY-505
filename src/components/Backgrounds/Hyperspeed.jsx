@@ -8,11 +8,11 @@ import {
   SMAAEffect,
   SMAAPreset,
 } from "postprocessing";
-import { HYPERSPEED_PRESETS } from "../UI/BackgroundCustomizer";
+import { DEFAULT_HYPERSPEED_CONFIG } from "./defaults/hyperspeed";
 
 import "../../styles/Hyperspeed.scss";
 
-const Hyperspeed = ({ effectOptions = HYPERSPEED_PRESETS.cyberpunk }) => {
+const Hyperspeed = ({ effectOptions = DEFAULT_HYPERSPEED_CONFIG }) => {
   const hyperspeed = useRef(null);
   const appRef = useRef(null);
 

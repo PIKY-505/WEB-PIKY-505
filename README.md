@@ -18,15 +18,34 @@ A high-performance personal portfolio web application showcasing IT projects, ce
 ## 📂 Project Structure
 
 ```text
+scripts/
+└── build-docs.sh            # Private CV/certificate PDFs -> watermarked, low-res WebP previews
 src/
-├── assets/                  # Background GIFs and ambient media assets
+├── assets/
+│   ├── docs/                # Generated previews (output of build-docs.sh)
+│   └── img/bkg/             # Background preview GIFs
 ├── components/
-│   ├── Backgrounds/         # WebGL/Three.js interactive 3D background controllers
-│   ├── Portfolio/           # Projects, Certificates, Resume, and Visual Theme selector
-│   └── UI/                  # Dock, LoadingScreen, BackgroundCustomizer
+│   ├── Backgrounds/         # One component per background, lazy-loaded by BackgroundController
+│   │   └── defaults/        # Default settings per background (first render + Reset)
+│   ├── Portfolio/           # Projects, Certificates, Resume, DocViewer, theme selector
+│   └── UI/                  # Dock, LoadingScreen, AsciiPlayer, BackgroundCustomizer
+├── lib/ascii/               # Vendored ascii-magic-art kit + pieces (MIT, see LICENSE there)
 ├── store/                   # Zustand global store (useStore.js)
 └── styles/                  # SCSS stylesheets
 ```
+
+### Changing a background's defaults
+
+Edit its file in `src/components/Backgrounds/defaults/` (e.g. `glassCoins.js`). That single
+object is used both on first render and by the customizer's Reset button. The background
+shown on first load is `activeBackground` in `src/store/useStore.js`.
+
+### CV and certificates
+
+The original PDFs never enter the repo. `scripts/build-docs.sh [source dir]` renders them to
+watermarked WebP previews (with personal data such as phone, address and DNI blacked out) in
+`src/assets/docs/`, which `DocViewer` shows without a download link. Re-run it after updating a
+document; if the CV layout changes, adjust the redaction boxes in the script.
 
 ## 💻 Getting Started
 
@@ -55,9 +74,15 @@ npm run preview
 ## 📜 Featured Sections
 
 - **Projects**: Comprehensive catalog of featured software and infrastructure projects (TROYANET, Geo-s-Corp, Red-XTART, WEB-PIKY-505, PIKY-505 tooling) with GitHub repository links and stack tags.
-- **Certificates**: Formal education (ASIR) and technical certifications in Linux systems, Cisco networking, cybersecurity, web development, and Docker.
-- **Resume**: Technical background, education, and domain expertise across systems, networking, and modern frontend engineering.
-- **Visual Themes**: Switch between interactive real-time backgrounds (Floating Lines, Light Pillars, Galaxy, Hyperspeed, Silk, Pixel Snow, Ballpit, Gradient).
+- **Certificates**: Fortinet, Cisco Networking Academy and Accenture certificates, viewable as protected previews.
+- **Resume**: Technical background, education and skills, plus a protected preview of the full CV.
+- **Visual Themes**: Switch between interactive real-time backgrounds (Floating Lines, Light Pillars, Galaxy, Hyperspeed, Glass Coins, Faulty Terminal, Letter Glitch, ASCII Art, Silk, Pixel Snow, Ballpit, Gradient), each with its own settings panel.
+- **Loading screen**: Terminal-style boot log with a live ASCII animation; skippable with Enter/Esc.
+
+## 🙏 Credits
+
+- Several backgrounds come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
+- ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---
 © 2026 PIKY-505 // Raven. All rights reserved.
