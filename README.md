@@ -92,7 +92,7 @@ npm run preview
 
 ## 🙏 Credits
 
-- Several backgrounds (incl. Scanner) and UI pieces in `src/components/UI/reactbits/` (PillNav, Magnet, ClickSpark, StarBorder, SpotlightCard, TiltedCard, LogoLoop, Noise) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
+- Several backgrounds (incl. Scanner) and UI pieces in `src/components/UI/reactbits/` (PillNav, Magnet, ClickSpark, StarBorder, SpotlightCard, TiltedCard, LogoLoop) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
 - ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---

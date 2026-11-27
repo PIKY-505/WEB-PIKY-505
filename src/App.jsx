@@ -7,7 +7,6 @@ import BackgroundCustomizer from "./components/UI/BackgroundCustomizer";
 import Dock from "./components/UI/Dock";
 import LoadingScreen from "./components/UI/LoadingScreen";
 import TerminalText from "./components/UI/TerminalText";
-import Noise from "./components/UI/reactbits/Noise";
 import {
   FiBriefcase,
   FiAward,
@@ -46,7 +45,6 @@ function App() {
   const [faultyTerminalConfig, setFaultyTerminalConfig] = useState(null);
   const [letterGlitchConfig, setLetterGlitchConfig] = useState(null);
   const [scannerConfig, setScannerConfig] = useState(null);
-  const [noiseConfig, setNoiseConfig] = useState({ enabled: false, opacity: 0.07, scanlines: 0.12 });
 
   const toggleBackgroundSettings = () => {
     if (!showBackgroundSettings) {
@@ -174,11 +172,6 @@ function App() {
               scannerConfig={scannerConfig}
             />
 
-            {/* optional film grain over the background (Ajustes de Fondo > Grano) */}
-            {noiseConfig.enabled && (
-              <Noise opacity={noiseConfig.opacity} scanlines={noiseConfig.scanlines} zIndex={1} />
-            )}
-
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
             <AnimatePresence>
               {showHero && !activeModal && !showBackgroundSettings && (
@@ -277,8 +270,6 @@ function App() {
                         setLetterGlitchConfig={setLetterGlitchConfig}
                         scannerConfig={scannerConfig}
                         setScannerConfig={setScannerConfig}
-                        noiseConfig={noiseConfig}
-                        setNoiseConfig={setNoiseConfig}
                       />
                     </div>
                   </motion.div>

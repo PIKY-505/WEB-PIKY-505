@@ -132,8 +132,6 @@ const BackgroundCustomizer = ({
   setLetterGlitchConfig,
   scannerConfig,
   setScannerConfig,
-  noiseConfig,
-  setNoiseConfig,
 }) => {
   const { activeBackground } = useStore();
 
@@ -1612,27 +1610,6 @@ const BackgroundCustomizer = ({
               />
             </div>
           </>
-        )}
-        {/* --- GRANO (Noise overlay, any background) --- */}
-        {noiseConfig && (
-          <div className="section">
-            <label>Grano de película</label>
-            <OptionRow
-              options={[[true, noiseConfig.enabled ? "Activado" : "Desactivado"]]}
-              value={noiseConfig.enabled}
-              onChange={() => setNoiseConfig({ ...noiseConfig, enabled: !noiseConfig.enabled })}
-            />
-            {noiseConfig.enabled && (
-              <SliderList
-                sliders={[
-                  { key: "opacity", label: "Intensidad del grano", min: 0.02, max: 0.4, step: 0.01 },
-                  { key: "scanlines", label: "Scanlines", min: 0, max: 1, step: 0.02 },
-                ]}
-                config={noiseConfig}
-                onChange={(key, value) => setNoiseConfig({ ...noiseConfig, [key]: value })}
-              />
-            )}
-          </div>
         )}
       </div>
     </div>
