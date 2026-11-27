@@ -2,6 +2,15 @@ import React from "react";
 import { useStore } from "../../store/useStore";
 import { FiX, FiCheck, FiRotateCcw } from "react-icons/fi";
 import "../../styles/BackgroundCustomizer.scss";
+import {
+  DEFAULT_GLASS_COINS_CONFIG,
+  GLASS_COINS_PATTERNS,
+} from "../Backgrounds/glassCoinsDefaults";
+import {
+  ASCII_BG_PIECES,
+  ASCII_COLOR_MODES,
+  DEFAULT_ASCII_CONFIG,
+} from "../Backgrounds/asciiDefaults";
 
 const PRESETS = [
   { name: "Neon", colors: ["#f700ff", "#bd71ff", "#29b1ff"] },
@@ -304,6 +313,10 @@ const BackgroundCustomizer = ({
   setPixelSnowConfig: propSetPixelSnowConfig,
   hyperspeedConfig: propHyperspeedConfig,
   setHyperspeedConfig: propSetHyperspeedConfig,
+  glassCoinsConfig,
+  setGlassCoinsConfig,
+  asciiConfig,
+  setAsciiConfig,
 }) => {
   // --- STORE ---
   const {
@@ -464,6 +477,35 @@ const BackgroundCustomizer = ({
     return color || "#000000";
   };
 
+  // --- CONFIGURACIÓN GLASS COINS ---
+  const gcConfig = glassCoinsConfig || DEFAULT_GLASS_COINS_CONFIG;
+
+  const updateGlassCoinsConfig = (key, value) => {
+    if (setGlassCoinsConfig) {
+      setGlassCoinsConfig({ ...gcConfig, [key]: value });
+    }
+  };
+
+  const GC_SLIDERS = [
+    { key: "count", label: "Cantidad", min: 3, max: 30, step: 1 },
+    { key: "size", label: "Tamaño", min: 0.15, max: 0.8, step: 0.01 },
+    { key: "thickness", label: "Grosor", min: 0.1, max: 0.7, step: 0.01 },
+    { key: "speed", label: "Velocidad", min: 0, max: 3, step: 0.05 },
+    { key: "spin", label: "Giro extra", min: -3, max: 3, step: 0.1 },
+    { key: "ior", label: "Reflejo (IOR)", min: 1, max: 2.33, step: 0.01 },
+    { key: "frost", label: "Esmerilado", min: 0, max: 1, step: 0.01 },
+    { key: "glow", label: "Brillo", min: 0, max: 3, step: 0.05 },
+  ];
+
+  // --- CONFIGURACIÓN ASCII ---
+  const asConfig = asciiConfig || DEFAULT_ASCII_CONFIG;
+
+  const updateAsciiConfig = (key, value) => {
+    if (setAsciiConfig) {
+      setAsciiConfig({ ...asConfig, [key]: value });
+    }
+  };
+
   // --- RESET HANDLER ---
   const handleReset = () => {
     if (activeBackground === "floatinglines" && setFloatingLinesConfig) {
@@ -482,6 +524,10 @@ const BackgroundCustomizer = ({
       setPixelSnowConfig(DEFAULT_SNOW_CONFIG);
     } else if (activeBackground === "hyperspeed" && setHyperspeedConfig) {
       setHyperspeedConfig(HYPERSPEED_PRESETS.cyberpunk);
+    } else if (activeBackground === "glasscoins" && setGlassCoinsConfig) {
+      setGlassCoinsConfig(DEFAULT_GLASS_COINS_CONFIG);
+    } else if (activeBackground === "ascii" && setAsciiConfig) {
+      setAsciiConfig(DEFAULT_ASCII_CONFIG);
     }
   };
 
@@ -1450,6 +1496,172 @@ const BackgroundCustomizer = ({
                   Long Race
                 </option>
               </select>
+            </div>
+          </>
+        )}
+
+        {/* --- GLASS COINS UI --- */}
+        {activeBackground === "glasscoins" && (
+          <>
+            <div className="section">
+              <label>Patrón</label>
+              <div
+                className="toggles-row"
+                style={{ flexWrap: "wrap", justifyContent: "center" }}>
+                {GLASS_COINS_PATTERNS.map((pt) => (
+                  <button
+                    key={pt.value}
+                    style={{ flex: "0 1 calc(33.333% - 7px)" }}
+                    className={`toggle-btn ${gcConfig.pattern === pt.value ? "active" : ""}`}
+                    onClick={() => updateGlassCoinsConfig("pattern", pt.value)}>
+                    {pt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="section">
+              <label>Colores</label>
+              <div className="color-pickers">
+                {[
+                  ["glassColor", "Cristal"],
+                  ["lightColor", "Luz"],
+                ].map(([key, name]) => (
+                  <div key={key} className="color-input-wrapper">
+                    <input
+                      type="color"
+                      aria-label={`Color ${name}`}
+                      value={gcConfig[key]}
+                      onChange={(e) => updateGlassCoinsConfig(key, e.target.value)}
+                    />
+                    <span className="hex-code">
+                      {name} {gcConfig[key]}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="section">
+              {GC_SLIDERS.map(({ key, label, min, max, step }) => (
+                <React.Fragment key={key}>
+                  <label>
+                    {label} <span>{gcConfig[key]}</span>
+                  </label>
+                  <input
+                    type="range"
+                    min={min}
+                    max={max}
+                    step={step}
+                    value={gcConfig[key]}
+                    onChange={(e) =>
+                      updateGlassCoinsConfig(key, parseFloat(e.target.value))
+                    }
+                  />
+                </React.Fragment>
+              ))}
+            </div>
+
+            <div className="section">
+              <div className="toggles-row">
+                <button
+                  className={`toggle-btn ${gcConfig.interactive ? "active" : ""}`}
+                  onClick={() =>
+                    updateGlassCoinsConfig("interactive", !gcConfig.interactive)
+                  }>
+                  Girar al pasar / clic
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* --- ASCII UI --- */}
+        {activeBackground === "ascii" && (
+          <>
+            <div className="section">
+              <label>Animación</label>
+              <div className="toggles-row" style={{ flexWrap: "wrap" }}>
+                {ASCII_BG_PIECES.map((p) => (
+                  <button
+                    key={p.value}
+                    style={{ flex: "1 1 calc(50% - 5px)" }}
+                    className={`toggle-btn ${asConfig.piece === p.value ? "active" : ""}`}
+                    aria-pressed={asConfig.piece === p.value}
+                    onClick={() => updateAsciiConfig("piece", p.value)}>
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="section">
+              <label>Color</label>
+              <div className="toggles-row">
+                {ASCII_COLOR_MODES.map((m) => (
+                  <button
+                    key={m.value}
+                    className={`toggle-btn ${asConfig.colorMode === m.value ? "active" : ""}`}
+                    onClick={() => updateAsciiConfig("colorMode", m.value)}>
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              {asConfig.colorMode === "tint" && (
+                <div className="color-pickers">
+                  <div className="color-input-wrapper">
+                    <input
+                      type="color"
+                      aria-label="Color del tinte"
+                      value={asConfig.tint}
+                      onChange={(e) => updateAsciiConfig("tint", e.target.value)}
+                    />
+                    <span className="hex-code">{asConfig.tint}</span>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="section">
+              <label>Ajuste</label>
+              <div className="toggles-row">
+                {[
+                  ["cover", "Cubrir"],
+                  ["contain", "Contener"],
+                ].map(([value, label]) => (
+                  <button
+                    key={value}
+                    className={`toggle-btn ${asConfig.fit === value ? "active" : ""}`}
+                    onClick={() => updateAsciiConfig("fit", value)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="section">
+              <label>
+                Velocidad <span>{asConfig.speed}</span>
+              </label>
+              <input
+                type="range"
+                min="0"
+                max="3"
+                step="0.05"
+                value={asConfig.speed}
+                onChange={(e) => updateAsciiConfig("speed", parseFloat(e.target.value))}
+              />
+              <label>
+                Intensidad <span>{asConfig.opacity}</span>
+              </label>
+              <input
+                type="range"
+                min="0.1"
+                max="1"
+                step="0.05"
+                value={asConfig.opacity}
+                onChange={(e) => updateAsciiConfig("opacity", parseFloat(e.target.value))}
+              />
             </div>
           </>
         )}

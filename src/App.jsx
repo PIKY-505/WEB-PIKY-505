@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useStore } from "./store/useStore";
 import BackgroundController from "./components/Backgrounds/BackgroundController";
 import { AnimatePresence, motion } from "framer-motion";
@@ -38,6 +38,8 @@ function App() {
   const [gradientConfig, setGradientConfig] = useState(null);
   const [pixelSnowConfig, setPixelSnowConfig] = useState(null);
   const [hyperspeedConfig, setHyperspeedConfig] = useState(null);
+  const [glassCoinsConfig, setGlassCoinsConfig] = useState(null);
+  const [asciiConfig, setAsciiConfig] = useState(null);
 
   // --- MOBILE & VIEWPORT FIX ---
   useEffect(() => {
@@ -109,20 +111,21 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
 
+  // ~4.4 s on average: long enough to see the ASCII animation; skippable.
   useEffect(() => {
     const timer = setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + Math.floor(Math.random() * 12) + 5;
-        if (next >= 100) {
-          clearInterval(timer);
-          setTimeout(() => setIsLoading(false), 200);
-          return 100;
-        }
-        return next;
-      });
-    }, 200);
+      setProgress((prev) => Math.min(100, prev + Math.random() * 4 + 3));
+    }, 220);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (progress < 100) return;
+    const t = setTimeout(() => setIsLoading(false), 700); // let "DONE" show
+    return () => clearTimeout(t);
+  }, [progress]);
+
+  const skipLoading = useCallback(() => setProgress(100), []);
 
   return (
     <main
@@ -135,7 +138,7 @@ function App() {
       }}>
       
       <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen key="loader" progress={progress} />}
+        {isLoading && <LoadingScreen key="loader" progress={progress} onSkip={skipLoading} />}
       </AnimatePresence>
 
       <AnimatePresence>
@@ -169,6 +172,8 @@ function App() {
               gradientConfig={gradientConfig}
               pixelSnowConfig={pixelSnowConfig}
               hyperspeedConfig={hyperspeedConfig}
+              glassCoinsConfig={glassCoinsConfig}
+              asciiConfig={asciiConfig}
             />
 
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
@@ -224,6 +229,8 @@ function App() {
                   "gradient",
                   "pixelsnow",
                   "hyperspeed",
+                  "glasscoins",
+                  "ascii",
                 ].includes(activeBackground) && (
                   <motion.div
                     initial={{ opacity: 0, x: 50 }}
@@ -257,6 +264,10 @@ function App() {
                         setPixelSnowConfig={setPixelSnowConfig}
                         hyperspeedConfig={hyperspeedConfig}
                         setHyperspeedConfig={setHyperspeedConfig}
+                        glassCoinsConfig={glassCoinsConfig}
+                        setGlassCoinsConfig={setGlassCoinsConfig}
+                        asciiConfig={asciiConfig}
+                        setAsciiConfig={setAsciiConfig}
                       />
                     </div>
                   </motion.div>

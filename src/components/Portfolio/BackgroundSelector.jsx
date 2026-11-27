@@ -39,6 +39,20 @@ const BACKGROUNDS = [
     image: bgHyperspeed,
   },
   {
+    id: "glasscoins",
+    name: "Monedas de Cristal",
+    description: "Discos de vidrio refractivo que giran y fluyen en bucle.",
+    previewColor:
+      "radial-gradient(circle at 35% 40%, #f4f4f5 0 14%, #52525b 15% 19%, transparent 20%), radial-gradient(circle at 68% 62%, #d4d4d8 0 11%, #3f3f46 12% 15%, transparent 16%), #0a0a0a",
+  },
+  {
+    id: "ascii",
+    name: "Arte ASCII",
+    description: "Sólidos 3D en caracteres: globo, teseracto, donut y cubo.",
+    previewColor:
+      "repeating-linear-gradient(to bottom, rgba(255,255,255,0.08) 0 2px, transparent 2px 6px), radial-gradient(circle at 50% 50%, #3f3f46 0, #0a0a0a 60%)",
+  },
+  {
     id: "silk",
     name: "Seda Fluida",
     description: "Malla generativa con deformación orgánica suave.",

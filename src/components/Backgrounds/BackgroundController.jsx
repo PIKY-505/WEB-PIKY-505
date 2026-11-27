@@ -10,6 +10,8 @@ const FloatingLines = lazy(() => import("./FloatingLines"));
 const LightPillars = lazy(() => import("./LightPillars"));
 const PixelSnow = lazy(() => import("./PixelSnow"));
 const Hyperspeed = lazy(() => import("./Hyperspeed"));
+const GlassCoins = lazy(() => import("./GlassCoins"));
+const AsciiBackground = lazy(() => import("./AsciiBackground"));
 import { AnimatePresence, motion } from "framer-motion";
 
 const BackgroundController = ({
@@ -21,6 +23,8 @@ const BackgroundController = ({
   gradientConfig: propGradientConfig,
   pixelSnowConfig: propPixelSnowConfig,
   hyperspeedConfig: propHyperspeedConfig,
+  glassCoinsConfig,
+  asciiConfig,
 }) => {
   // --- STORE CONFIG ---
   const {
@@ -291,6 +295,34 @@ const BackgroundController = ({
                 rainbow={psConfig.rainbow}
                 storm={psConfig.storm}
               />
+            </motion.div>
+          )}
+
+          {/* --- GLASS COINS --- */}
+          {activeBackground === "glasscoins" && (
+            <motion.div
+              key="glasscoins"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              style={{ position: "absolute", inset: 0, background: "#0a0a0a" }}
+            >
+              <GlassCoins {...glassCoinsConfig} />
+            </motion.div>
+          )}
+
+          {/* --- ASCII ART --- */}
+          {activeBackground === "ascii" && (
+            <motion.div
+              key="ascii"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              style={{ position: "absolute", inset: 0, background: "#000" }}
+            >
+              <AsciiBackground {...asciiConfig} />
             </motion.div>
           )}
 

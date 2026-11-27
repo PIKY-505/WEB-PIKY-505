@@ -1,125 +1,277 @@
 .loading-screen {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: #000000;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #0a0a0a 0%, #000000 70%);
   color: #ffffff;
-  font-family: var(--font-mono);
+  font-family: "Courier New", Courier, monospace;
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  padding: 20px;
+  padding: 16px;
   box-sizing: border-box;
 }
 
-.terminal-content {
+.terminal-window {
   width: 100%;
-  max-width: 650px;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   background: #050505;
-  border: 1px solid #ffffff;
-  padding: 20px;
-  box-sizing: border-box;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+  border: 1px solid #3a3a3a;
+  box-shadow:
+    0 0 0 1px #000,
+    0 20px 60px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(255, 255, 255, 0.04);
+  animation: window-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.ascii-art {
-  font-family: var(--font-mono);
-  color: #ffffff;
-  font-size: 0.75rem;
-  line-height: 1.15;
-  margin: 0;
-  white-space: pre;
-  text-align: center;
-  height: 145px;
-  max-height: 145px;
+/* TITLE BAR */
+.terminal-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #222222;
+  background: #0b0b0b;
+  font-size: 0.72rem;
+  color: #8a8a8a;
+
+  .titlebar-dots {
+    display: flex;
+    gap: 6px;
+
+    i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid #555555;
+    }
+    i:first-child {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+  }
+
+  .titlebar-title {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .titlebar-btn {
+    background: transparent;
+    border: 1px solid #444444;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: #ffffff;
+      color: #000000;
+    }
+  }
+}
+
+/* ASCII STAGE: the piece scales to fit the box in both axes (container query units) */
+.ascii-stage {
+  position: relative;
+  height: 300px;
+  container-type: size;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #000000;
-  border: 1px solid #222222;
-  padding: 8px;
+  padding-bottom: 14px; /* room for the caption */
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at center, #0d0d0d 0%, #000000 75%);
+  border-bottom: 1px solid #1c1c1c;
   overflow: hidden;
-  box-sizing: border-box;
+
+  /* CRT scanlines + soft vignette */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+    animation: crt-flicker 4s infinite steps(1);
+  }
+
+  @media (max-width: 600px) {
+    height: 220px;
+  }
 }
 
-/* ROLLING CONSOLE WINDOW */
-.boot-logs-window {
-  background: #000000;
-  border: 1px solid #222222;
-  padding: 10px 12px;
-  height: 140px;
-  overflow: hidden; /* Oculta líneas que salgan por arriba o abajo */
-  position: relative;
-  box-sizing: border-box;
+.ascii-art {
+  margin: 0;
+  /* Courier New cells are 0.6em wide; line-height 1.15 keeps the ~2:1 cell the pieces expect */
+  font-family: "Courier New", Courier, monospace;
+  font-size: min(calc(96cqw / var(--cols) / 0.6), calc(84cqh / var(--rows) / 1.15));
+  line-height: 1.15;
+  white-space: pre;
+  color: #d8d8d8;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
 }
 
-.boot-logs-container {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  height: 100%;
-  justify-content: flex-end; /* Mantiene la barra activa siempre abajo */
-}
-
-.log-line {
-  font-size: 0.8rem;
-  line-height: 1.35;
+.ascii-caption {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  padding: 0 8px;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex-shrink: 0;
-
-  &.ok {
-    color: #ffffff;
-    font-weight: bold;
-  }
-  &.info {
-    color: #888888;
-  }
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: #777777;
+  z-index: 1;
 }
 
-.terminal-progress-wrapper {
+/* BOOT LOG: fixed-height rows, newest at the bottom, no layout animation */
+.boot-log {
+  --line: 1.45em;
+  font-size: 0.74rem;
+  line-height: var(--line);
+  height: calc(var(--line) * 8 + 20px);
+  padding: 10px 14px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 5px;
-}
-
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: #888888;
-  letter-spacing: 1px;
-}
-
-.progress-bar-bg {
-  width: 100%;
-  height: 8px;
-  background: #111111;
-  border: 1px solid #333333;
+  justify-content: flex-end;
   overflow: hidden;
+  background: #000000;
+  /* older lines fade out towards the top */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 40%);
 }
 
-.progress-bar-fill {
-  height: 100%;
-  background: #ffffff;
+.log-line {
+  height: var(--line);
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #9a9a9a;
+  animation: line-in 0.18s ease-out;
+
+  .log-tag {
+    color: #ffffff;
+    font-weight: bold;
+    white-space: pre;
+  }
+  .log-kernel {
+    color: #6f6f6f;
+  }
 }
 
-.blink-cursor::after {
-  content: "█";
-  animation: blink 0.8s infinite;
-  margin-left: 4px;
+.log-prompt {
   color: #ffffff;
+  animation: none;
+
+  .log-spin {
+    display: inline-block;
+    width: 1ch;
+  }
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: #ffffff;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* PROGRESS */
+.boot-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px 4px;
+  font-size: 0.78rem;
+  color: #ffffff;
+  white-space: pre;
+
+  .boot-bar {
+    overflow: hidden;
+    letter-spacing: -0.5px;
+  }
+  .boot-percent {
+    color: #9a9a9a;
+  }
+}
+
+.skip-hint {
+  align-self: flex-end;
+  margin: 0 14px 10px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: #555555;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: #ffffff;
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-stage::after,
+  .log-line,
+  .terminal-window,
+  .cursor {
+    animation: none;
+  }
 }
