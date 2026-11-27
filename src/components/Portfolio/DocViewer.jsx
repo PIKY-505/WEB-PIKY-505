@@ -4,7 +4,7 @@ import { FiX } from "react-icons/fi";
 import sizes from "../../assets/docs/sizes.json";
 
 const urls = import.meta.glob("../../assets/docs/*.webp", { eager: true, import: "default" });
-const pageUrl = (name) => urls[`../../assets/docs/${name}.webp`];
+export const pageUrl = (name) => urls[`../../assets/docs/${name}.webp`];
 
 // doc = { title, pages: ["cv-1", ...] } (names of files in src/assets/docs).
 // View-only preview of CV/certificate pages (watermarked WebP from scripts/build-docs.sh).

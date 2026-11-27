@@ -22,6 +22,7 @@ scripts/
 └── build-docs.sh            # Private CV/certificate PDFs -> watermarked, low-res WebP previews
 src/
 ├── assets/
+│   ├── brand/               # Braille raven (dock logo + favicon)
 │   ├── docs/                # Generated previews (output of build-docs.sh)
 │   └── img/bkg/             # Background preview GIFs
 ├── components/
@@ -91,7 +92,7 @@ npm run preview
 
 ## 🙏 Credits
 
-- Several backgrounds and the bottom navigation (PillNav, Magnet, ClickSpark, StarBorder in `src/components/UI/reactbits/`) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
+- Several backgrounds (incl. Scanner) and UI pieces in `src/components/UI/reactbits/` (PillNav, Magnet, ClickSpark, StarBorder, SpotlightCard, TiltedCard, LogoLoop, Noise) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
 - ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---

@@ -2,6 +2,7 @@ import React, { useState, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiGithub, FiExternalLink, FiFolder, FiCode, FiLock, FiFileText, FiGitBranch } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
+import SpotlightCard from "../UI/reactbits/SpotlightCard";
 import "../../styles/Portfolio.scss";
 
 // marked + DOMPurify (+ mermaid on demand) only load when a README is opened
@@ -180,7 +181,12 @@ export default function Projects() {
 
               <div className="projects-grid">
                 {filteredProjects.map((p) => (
-                  <div key={p.title} className="project-card">
+                  <SpotlightCard
+                    key={p.title}
+                    className="project-card"
+                    spotlightColor="rgba(255, 255, 255, 0.14)"
+                    spotlightSize={280}
+                  >
                     <div className="project-header-row">
                       <span className="project-category">{p.category}</span>
                       {p.private ? (
@@ -228,7 +234,7 @@ export default function Projects() {
                         </button>
                       )}
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </div>

@@ -3,6 +3,19 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiBriefcase, FiBook, FiCpu, FiEye } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
 import DocViewer from "./DocViewer";
+import LogoLoop from "../UI/reactbits/LogoLoop";
+import {
+  SiLinux, SiFedora, SiKalilinux, SiGnubash, SiPython, SiDocker, SiCisco, SiWireguard,
+  SiPostgresql, SiNginx, SiGit, SiJavascript, SiReact, SiVite, SiThreedotjs, SiHtml5, SiCss,
+} from "react-icons/si";
+
+// Tech stack marquee (titles are read by screen readers and shown on hover)
+const STACK = [
+  [SiLinux, "Linux"], [SiFedora, "Fedora"], [SiKalilinux, "Kali Linux"], [SiGnubash, "Bash"],
+  [SiPython, "Python"], [SiDocker, "Docker"], [SiCisco, "Cisco"], [SiWireguard, "WireGuard"],
+  [SiPostgresql, "PostgreSQL"], [SiNginx, "Nginx"], [SiGit, "Git"], [SiJavascript, "JavaScript"],
+  [SiReact, "React"], [SiVite, "Vite"], [SiThreedotjs, "Three.js"], [SiHtml5, "HTML5"], [SiCss, "CSS"],
+].map(([Icon, title]) => ({ node: <Icon />, title }));
 import "../../styles/Portfolio.scss";
 
 const CV = { title: "Currículum Vitae", pages: ["cv-1", "cv-2"] };
@@ -100,6 +113,18 @@ export default function Resume() {
                 <h3>
                   <FiCpu /> Áreas de Especialización & Habilidades
                 </h3>
+                <div className="stack-loop">
+                  <LogoLoop
+                    logos={STACK}
+                    speed={60}
+                    logoHeight={26}
+                    gap={36}
+                    pauseOnHover
+                    scaleOnHover
+                    labels="hover"
+                    ariaLabel="Tecnologías que uso"
+                  />
+                </div>
                 <div className="skills-categories">
                   <div className="skill-category">
                     <h5>Sistemas & DevOps</h5>

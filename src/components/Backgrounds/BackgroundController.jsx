@@ -14,6 +14,7 @@ const GlassCoins = lazy(() => import("./GlassCoins"));
 const AsciiBackground = lazy(() => import("./AsciiBackground"));
 const FaultyTerminal = lazy(() => import("./FaultyTerminal"));
 const LetterGlitch = lazy(() => import("./LetterGlitch"));
+const Scanner = lazy(() => import("./Scanner"));
 import { AnimatePresence, motion } from "framer-motion";
 import { DEFAULT_FLOATING_LINES_CONFIG } from "./defaults/floatingLines";
 import { DEFAULT_LIGHT_PILLARS_CONFIG } from "./defaults/lightPillars";
@@ -25,6 +26,7 @@ import { DEFAULT_PIXEL_SNOW_CONFIG } from "./defaults/pixelSnow";
 import { DEFAULT_HYPERSPEED_CONFIG } from "./defaults/hyperspeed";
 import { DEFAULT_FAULTY_TERMINAL_CONFIG } from "./defaults/faultyTerminal";
 import { DEFAULT_LETTER_GLITCH_CONFIG } from "./defaults/letterGlitch";
+import { DEFAULT_SCANNER_CONFIG } from "./defaults/scanner";
 
 // Each *Config prop is null until the user touches the customizer; until then the
 // background's defaults (src/components/Backgrounds/defaults/) apply.
@@ -41,6 +43,7 @@ const BackgroundController = ({
   asciiConfig,
   faultyTerminalConfig,
   letterGlitchConfig,
+  scannerConfig,
 }) => {
   const { activeBackground } = useStore();
 
@@ -273,6 +276,20 @@ const BackgroundController = ({
               style={{ position: "absolute", inset: 0, background: "#000" }}
             >
               <LetterGlitch {...DEFAULT_LETTER_GLITCH_CONFIG} {...letterGlitchConfig} />
+            </motion.div>
+          )}
+
+          {/* --- SCANNER --- */}
+          {activeBackground === "scanner" && (
+            <motion.div
+              key="scanner"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1 }}
+              style={{ position: "absolute", inset: 0, background: "#000" }}
+            >
+              <Scanner {...DEFAULT_SCANNER_CONFIG} {...scannerConfig} />
             </motion.div>
           )}
 

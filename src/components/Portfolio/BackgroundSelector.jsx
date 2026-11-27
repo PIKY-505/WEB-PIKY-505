@@ -60,6 +60,13 @@ const BACKGROUNDS = [
       "repeating-linear-gradient(90deg, rgba(255,255,255,0.12) 0 2px, transparent 2px 7px), repeating-linear-gradient(to bottom, transparent 0 9px, #000 9px 12px), #0a0a0a",
   },
   {
+    id: "scanner",
+    name: "Escáner",
+    description: "Líneas de interferencia barridas por un haz de escaneo con acabado CRT.",
+    previewColor:
+      "linear-gradient(to bottom, transparent 46%, rgba(255,255,255,0.55) 50%, transparent 54%), repeating-linear-gradient(to bottom, rgba(255,255,255,0.08) 0 1px, transparent 1px 5px), #050505",
+  },
+  {
     id: "ascii",
     name: "Arte ASCII",
     description: "Sólidos 3D en caracteres: globo, teseracto, donut y cubo.",

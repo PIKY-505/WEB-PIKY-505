@@ -26,6 +26,15 @@
   border-radius: 50%;
 }
 
+/* braille raven (src/assets/brand), coloured via mask so it follows currentColor */
+.dock-raven {
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  -webkit-mask: url("../assets/brand/raven-braille.svg") center / contain no-repeat;
+  mask: url("../assets/brand/raven-braille.svg") center / contain no-repeat;
+}
+
 @media (max-width: 600px) {
   /* icon-only pills on phones: five labels don't fit in ~360px */
   .dock-outer .dock-label-text {

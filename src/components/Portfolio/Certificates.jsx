@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiAward, FiEye, FiCalendar, FiBookOpen } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
-import DocViewer from "./DocViewer";
+import DocViewer, { pageUrl } from "./DocViewer";
+import TiltedCard from "../UI/reactbits/TiltedCard";
 import "../../styles/Portfolio.scss";
 
 // Each cert maps to watermarked previews in src/assets/docs (see scripts/build-docs.sh).
@@ -132,9 +133,29 @@ export default function Certificates() {
               <div className="certificates-list">
                 {filteredCerts.map((cert) => (
                   <div key={cert.title} className="certificate-item">
-                    <div className="cert-badge-wrapper">
-                      <FiAward className="cert-icon" />
-                    </div>
+                    {/* tilting preview of the certificate (watermarked WebP, CSS background, no <img>) */}
+                    <TiltedCard
+                      containerWidth="132px"
+                      containerHeight="94px"
+                      imageWidth="132px"
+                      imageHeight="94px"
+                      rotateAmplitude={14}
+                      scaleOnHover={1.08}
+                      showTooltip={false}
+                      flipOnClick={false}
+                      gyroscope={false}
+                      intro={false}
+                      radius={4}
+                      glare={0.35}
+                      onClick={() => setOpenDoc(cert)}
+                      className="cert-thumb"
+                    >
+                      <div
+                        className="cert-thumb__page"
+                        onContextMenu={(e) => e.preventDefault()}
+                        style={{ backgroundImage: `url(${pageUrl(cert.pages[0])})` }}
+                      />
+                    </TiltedCard>
 
                     <div className="cert-details">
                       <div className="cert-header-meta">

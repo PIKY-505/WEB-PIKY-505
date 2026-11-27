@@ -6,6 +6,8 @@ import "./styles/main.scss";
 import BackgroundCustomizer from "./components/UI/BackgroundCustomizer";
 import Dock from "./components/UI/Dock";
 import LoadingScreen from "./components/UI/LoadingScreen";
+import TerminalText from "./components/UI/TerminalText";
+import Noise from "./components/UI/reactbits/Noise";
 import {
   FiBriefcase,
   FiAward,
@@ -43,6 +45,8 @@ function App() {
   const [asciiConfig, setAsciiConfig] = useState(null);
   const [faultyTerminalConfig, setFaultyTerminalConfig] = useState(null);
   const [letterGlitchConfig, setLetterGlitchConfig] = useState(null);
+  const [scannerConfig, setScannerConfig] = useState(null);
+  const [noiseConfig, setNoiseConfig] = useState({ enabled: false, opacity: 0.07, scanlines: 0.12 });
 
   const toggleBackgroundSettings = () => {
     if (!showBackgroundSettings) {
@@ -167,7 +171,13 @@ function App() {
               asciiConfig={asciiConfig}
               faultyTerminalConfig={faultyTerminalConfig}
               letterGlitchConfig={letterGlitchConfig}
+              scannerConfig={scannerConfig}
             />
+
+            {/* optional film grain over the background (Ajustes de Fondo > Grano) */}
+            {noiseConfig.enabled && (
+              <Noise opacity={noiseConfig.opacity} scanlines={noiseConfig.scanlines} zIndex={1} />
+            )}
 
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
             <AnimatePresence>
@@ -181,7 +191,9 @@ function App() {
                     transition={{ duration: 0.5, ease: "easeOut" }}
                   >
                     <span className="hero-badge">CYBERSECURITY & SYSTEMS // ASIR</span>
-                    <h1 className="hero-title">PIKY-505</h1>
+                    <h1 className="hero-title">
+                      <TerminalText text="PIKY-505" />
+                    </h1>
                     <p className="hero-subtitle">
                       Portfolio personal enfocado en ciberseguridad, administración de infraestructuras en red y desarrollo web interactivo.
                     </p>
@@ -226,6 +238,7 @@ function App() {
                   "ascii",
                   "faultyterminal",
                   "letterglitch",
+                  "scanner",
                 ].includes(activeBackground) && (
                   <motion.div
                     // opacity only: a transform here would trap the panel's position:fixed
@@ -262,6 +275,10 @@ function App() {
                         setFaultyTerminalConfig={setFaultyTerminalConfig}
                         letterGlitchConfig={letterGlitchConfig}
                         setLetterGlitchConfig={setLetterGlitchConfig}
+                        scannerConfig={scannerConfig}
+                        setScannerConfig={setScannerConfig}
+                        noiseConfig={noiseConfig}
+                        setNoiseConfig={setNoiseConfig}
                       />
                     </div>
                   </motion.div>

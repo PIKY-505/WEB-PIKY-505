@@ -13,6 +13,7 @@ import {
 } from "../Backgrounds/defaults/ascii";
 import { DEFAULT_FAULTY_TERMINAL_CONFIG } from "../Backgrounds/defaults/faultyTerminal";
 import { DEFAULT_LETTER_GLITCH_CONFIG } from "../Backgrounds/defaults/letterGlitch";
+import { DEFAULT_SCANNER_CONFIG } from "../Backgrounds/defaults/scanner";
 import { DEFAULT_FLOATING_LINES_CONFIG } from "../Backgrounds/defaults/floatingLines";
 import { DEFAULT_LIGHT_PILLARS_CONFIG } from "../Backgrounds/defaults/lightPillars";
 import { DEFAULT_BALLPIT_CONFIG } from "../Backgrounds/defaults/ballpit";
@@ -33,6 +34,13 @@ const FT_SLIDERS = [
   { key: "flickerAmount", label: "Parpadeo", min: 0, max: 3, step: 0.05 },
   { key: "glow", label: "Resplandor", min: 0, max: 3, step: 0.05 },
   { key: "chromaticAberration", label: "Aberración cromática", min: 0, max: 3, step: 0.05 },
+];
+const SC_SLIDERS = [
+  { key: "speed", label: "Velocidad", min: 0, max: 2, step: 0.05 },
+  { key: "sweepSpeed", label: "Velocidad del barrido", min: 0, max: 1, step: 0.05 },
+  { key: "bandDensity", label: "Densidad de líneas", min: 2, max: 30, step: 1 },
+  { key: "glow", label: "Resplandor", min: 0, max: 2, step: 0.05 },
+  { key: "brightness", label: "Brillo", min: 0.2, max: 2, step: 0.05 },
 ];
 const LG_SLIDERS = [
   { key: "fontSize", label: "Tamaño de letra", min: 8, max: 32, step: 1 },
@@ -122,6 +130,10 @@ const BackgroundCustomizer = ({
   setFaultyTerminalConfig,
   letterGlitchConfig,
   setLetterGlitchConfig,
+  scannerConfig,
+  setScannerConfig,
+  noiseConfig,
+  setNoiseConfig,
 }) => {
   const { activeBackground } = useStore();
 
@@ -276,6 +288,8 @@ const BackgroundCustomizer = ({
   const lgConfig = letterGlitchConfig || DEFAULT_LETTER_GLITCH_CONFIG;
   const updateLgConfig = (key, value) =>
     setLetterGlitchConfig?.({ ...lgConfig, [key]: value });
+  const scConfig = scannerConfig || DEFAULT_SCANNER_CONFIG;
+  const updateScConfig = (key, value) => setScannerConfig?.({ ...scConfig, [key]: value });
 
   // --- RESET HANDLER ---
   const handleReset = () => {
@@ -303,6 +317,8 @@ const BackgroundCustomizer = ({
       setFaultyTerminalConfig(DEFAULT_FAULTY_TERMINAL_CONFIG);
     } else if (activeBackground === "letterglitch" && setLetterGlitchConfig) {
       setLetterGlitchConfig(DEFAULT_LETTER_GLITCH_CONFIG);
+    } else if (activeBackground === "scanner" && setScannerConfig) {
+      setScannerConfig(DEFAULT_SCANNER_CONFIG);
     }
   };
 
@@ -1496,6 +1512,52 @@ const BackgroundCustomizer = ({
           </>
         )}
 
+        {/* --- SCANNER UI --- */}
+        {activeBackground === "scanner" && (
+          <>
+            <div className="section">
+              <label>Colores</label>
+              <div className="color-pickers">
+                {[
+                  ["color1", "Líneas"],
+                  ["color2", "Degradado"],
+                  ["color3", "Haz"],
+                ].map(([key, name]) => (
+                  <div key={key} className="color-input-wrapper">
+                    <input
+                      type="color"
+                      aria-label={`Color ${name}`}
+                      value={scConfig[key]}
+                      onChange={(e) => updateScConfig(key, e.target.value)}
+                    />
+                    <span className="hex-code">{name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="section">
+              <SliderList sliders={SC_SLIDERS} config={scConfig} onChange={updateScConfig} />
+            </div>
+            <div className="section">
+              <label>Dirección del barrido</label>
+              <OptionRow
+                options={[
+                  ["vertical", "Vertical"],
+                  ["horizontal", "Horizontal"],
+                  ["diagonal", "Diagonal"],
+                ]}
+                value={scConfig.scanDirection}
+                onChange={(v) => updateScConfig("scanDirection", v)}
+              />
+              <OptionRow
+                options={[[true, "Reaccionar al ratón"]]}
+                value={scConfig.mouseInteraction}
+                onChange={() => updateScConfig("mouseInteraction", !scConfig.mouseInteraction)}
+              />
+            </div>
+          </>
+        )}
+
         {/* --- LETTER GLITCH UI --- */}
         {activeBackground === "letterglitch" && (
           <>
@@ -1550,6 +1612,27 @@ const BackgroundCustomizer = ({
               />
             </div>
           </>
+        )}
+        {/* --- GRANO (Noise overlay, any background) --- */}
+        {noiseConfig && (
+          <div className="section">
+            <label>Grano de película</label>
+            <OptionRow
+              options={[[true, noiseConfig.enabled ? "Activado" : "Desactivado"]]}
+              value={noiseConfig.enabled}
+              onChange={() => setNoiseConfig({ ...noiseConfig, enabled: !noiseConfig.enabled })}
+            />
+            {noiseConfig.enabled && (
+              <SliderList
+                sliders={[
+                  { key: "opacity", label: "Intensidad del grano", min: 0.02, max: 0.4, step: 0.01 },
+                  { key: "scanlines", label: "Scanlines", min: 0, max: 1, step: 0.02 },
+                ]}
+                config={noiseConfig}
+                onChange={(key, value) => setNoiseConfig({ ...noiseConfig, [key]: value })}
+              />
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -1,5 +1,4 @@
 import React from "react";
-import { FiTerminal } from "react-icons/fi";
 import PillNav from "./reactbits/PillNav";
 import Magnet from "./reactbits/Magnet";
 import ClickSpark from "./reactbits/ClickSpark";
@@ -35,7 +34,7 @@ export default function Dock({ items, activeId, heroVisible, onToggleHero }) {
               aria-label={heroVisible ? "Ocultar presentación" : "Mostrar presentación"}
               aria-pressed={heroVisible}
               onClick={onToggleHero}>
-              <FiTerminal size={20} aria-hidden="true" />
+              <span className="dock-raven" aria-hidden="true" />
             </StarBorder>
           </Magnet>
           <PillNav
