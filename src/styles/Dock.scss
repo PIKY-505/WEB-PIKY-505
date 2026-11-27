@@ -5,7 +5,7 @@
   max-width: 100%;
   align-items: center;
   position: fixed;
-  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom)); /* clear the iPhone home bar */
   left: 0;
   width: 100%;
   pointer-events: none;
@@ -47,8 +47,14 @@
   color: #ffffff;
   box-shadow: none;
   cursor: pointer;
-  outline: none;
+  padding: 0;
+  font: inherit;
   transition: background-color 0.1s ease, color 0.1s ease;
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
 }
 
 /* Hover estático e instantáneo */

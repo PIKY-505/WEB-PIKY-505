@@ -316,6 +316,9 @@ const BackgroundCustomizer = ({
             height: 60vh !important;
             top: auto !important;
             bottom: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            padding-bottom: env(safe-area-inset-bottom);
             border-radius: 20px 20px 0 0 !important;
             border-left: none !important;
             border-top: 1px solid rgba(255,255,255,0.2) !important;

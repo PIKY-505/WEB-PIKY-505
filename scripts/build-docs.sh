@@ -4,8 +4,9 @@
 # Usage: scripts/build-docs.sh [source dir]   (needs pdftoppm + ImageMagick 7)
 set -euo pipefail
 
-SRC="${1:-$HOME/NEST/STUFF/Personal}"
-OUT="$(dirname "$0")/../src/assets/docs"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SRC="${1:-$ROOT/private-docs}" # git-ignored; never commit the originals
+OUT="$ROOT/src/assets/docs"
 DPI=150      # render DPI; redaction boxes below are in pixels at this DPI
 WIDTH=1100   # max published width: readable on screen, poor for printing
 TMP="$(mktemp -d)"

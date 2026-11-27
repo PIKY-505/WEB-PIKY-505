@@ -43,23 +43,6 @@ function App() {
   const [faultyTerminalConfig, setFaultyTerminalConfig] = useState(null);
   const [letterGlitchConfig, setLetterGlitchConfig] = useState(null);
 
-  // --- MOBILE & VIEWPORT FIX ---
-  useEffect(() => {
-    const setMetaTag = (name, content) => {
-      let element = document.querySelector(`meta[name="${name}"]`);
-      if (!element) {
-        element = document.createElement("meta");
-        element.name = name;
-        document.head.appendChild(element);
-      }
-      element.setAttribute("content", content);
-    };
-    setMetaTag("viewport", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
-    setMetaTag("apple-mobile-web-app-capable", "yes");
-    setMetaTag("mobile-web-app-capable", "yes");
-    setMetaTag("apple-mobile-web-app-status-bar-style", "black-translucent");
-  }, []);
-
   const toggleBackgroundSettings = () => {
     if (!showBackgroundSettings) {
       closeModal();
@@ -239,19 +222,14 @@ function App() {
                   "letterglitch",
                 ].includes(activeBackground) && (
                   <motion.div
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 50 }}
+                    // opacity only: a transform here would trap the panel's position:fixed
+                    // inside this wrapper (on mobile it ended up off-screen)
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    style={{
-                      position: "absolute",
-                      top: 0,
-                      right: 0,
-                      zIndex: 200,
-                      height: "100%",
-                      pointerEvents: "auto",
-                    }}>
-                    <div style={{ height: "100%" }}>
+                    style={{ position: "relative", zIndex: 200 }}>
+                    <div>
                       <BackgroundCustomizer
                         onClose={toggleBackgroundSettings}
                         floatingLinesConfig={floatingLinesConfig}

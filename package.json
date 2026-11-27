@@ -22,7 +22,10 @@
   "homepage": "https://github.com/PIKY-505/WEB-PIKY-505#readme",
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
+    "dompurify": "3.4.17",
     "framer-motion": "^13.5.1",
+    "marked": "18.2.0",
+    "mermaid": "12.3.0",
     "ogl": "^1.0.11",
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",

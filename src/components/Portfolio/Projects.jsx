@@ -1,67 +1,118 @@
-import React, { useState } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiX, FiGithub, FiExternalLink, FiFolder, FiCode } from "react-icons/fi";
+import { FiX, FiGithub, FiExternalLink, FiFolder, FiCode, FiLock, FiFileText, FiGitBranch } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
 import "../../styles/Portfolio.scss";
 
-const FEATURED_PROJECTS = [
+// marked + DOMPurify (+ mermaid on demand) only load when a README is opened
+const ReadmeViewer = lazy(() => import("./ReadmeViewer"));
+
+// private: no repo link (GitHub would 404); `readme` = file in src/content/readmes
+const PROJECTS = [
+  {
+    title: "AETHER",
+    repo: "AetherHub",
+    category: "Ciberseguridad",
+    private: true,
+    description:
+      "Plataforma Purple Team de lazo cerrado para Fedora: emula técnicas adversarias, correlaciona la telemetría (red, auditd, journald) por ventana temporal y sintetiza reglas Sigma/YARA para lo que no se detectó.",
+    tech: ["Python", "FastAPI", "NATS JetStream", "ClickHouse", "Sigma", "YARA"],
+    readme: "AetherHub",
+  },
+  {
+    title: "Agent Bug Bounty",
+    repo: "Agent-Bug-Bounty",
+    category: "Ciberseguridad",
+    private: true,
+    description:
+      "Framework agéntico de investigación de seguridad: máquina de estados AsyncIO que orquesta herramientas de recon y verificación con LLMs, cortacircuitos ante WAF y revisión humana obligatoria antes de reportar.",
+    tech: ["Python", "AsyncIO", "LLM", "MCP", "Recon"],
+    readme: "Agent-Bug-Bounty",
+  },
+  {
+    title: "HOME-LAB",
+    category: "Sistemas & Redes",
+    private: true,
+    description:
+      "Homelab personal: panel web propio (hub) servido tras un proxy inverso, scripts de despliegue y un sincronizador de canales de YouTube.",
+    tech: ["Linux", "Proxy inverso", "JavaScript", "Bash", "Python"],
+  },
+  {
+    title: "Fedora-Conf",
+    category: "Sistemas & Redes",
+    private: true,
+    description:
+      "Mi configuración de escritorio en Fedora: Ghostty, Kitty, tema de GRUB, Obsidian y una CLI propia para reproducir arte ASCII animado en la terminal.",
+    tech: ["Fedora", "Bash", "Node.js", "Dotfiles"],
+  },
+  {
+    title: "WEB-PIKY-505",
+    category: "Desarrollo Web",
+    description:
+      "Este portfolio: React + Vite con fondos WebGL en tiempo real (Three.js y shaders propios), pantalla de carga tipo terminal con arte ASCII y visor protegido de CV y certificados.",
+    tech: ["React", "Vite", "Three.js", "WebGL", "Framer Motion", "SCSS"],
+    github: "https://github.com/PIKY-505/WEB-PIKY-505",
+    demo: "https://piky-505.github.io/WEB-PIKY-505/",
+    readme: "WEB-PIKY-505",
+  },
+  {
+    title: "Only Game",
+    category: "Desarrollo Web",
+    private: true,
+    description:
+      "Experiencia arcade que simula un sistema operativo web con minijuegos, tienda de cosméticos y estado persistente, manteniendo 60 FPS con Three.js y Framer Motion.",
+    tech: ["React", "Vite", "Three.js", "Zustand", "Sass"],
+    readme: "OnlyGame-2026",
+  },
   {
     title: "TROYANET",
-    category: "Ciberseguridad & Web",
+    category: "Desarrollo Web",
     description:
-      "Plataforma web para una convención de ciberseguridad y hacking ético. Diseñada para hospedar retos CTF, agenda de conferencias por franjas, ponentes destacados y estructura responsive construida con CSS Grid avanzado.",
-    tech: ["HTML5", "CSS Grid", "Responsive Design", "Ciberseguridad"],
+      "Web estática para una convención de hacking: agenda, ponentes y retos, maquetada con CSS Grid avanzado y diseño responsive.",
+    tech: ["HTML5", "CSS Grid", "Responsive"],
     github: "https://github.com/PIKY-505/TROYANET",
-    link: "https://github.com/PIKY-505/TROYANET",
+    demo: "https://piky-505.github.io/TROYANET/",
+    readme: "TROYANET",
+  },
+  {
+    title: "Red-XTART",
+    category: "Desarrollo Web",
+    description:
+      "Web oficial simulada del centro XTART: HTML5 semántico estricto, metodología BEM y maquetación con Flexbox y CSS Grid.",
+    tech: ["HTML5", "CSS3 BEM", "Flexbox", "CSS Grid"],
+    github: "https://github.com/PIKY-505/Red-XTART",
+    demo: "https://piky-505.github.io/Red-XTART/",
+    readme: "Red-XTART",
   },
   {
     title: "Geo-s-Corp",
     category: "Sistemas & Redes",
-    description:
-      "Proyecto intermodular de administración de sistemas y servicios en red (ASIR). Integra despliegue de infraestructura corporativa, configuración de servicios web y arquitectura orientada a entornos productivos.",
-    tech: ["Linux", "Redes", "Sistemas", "Arquitectura Web"],
+    description: "Proyecto intermodular del 2º trimestre de ASIR en XTART: web de una empresa ficticia publicada en GitHub Pages.",
+    tech: ["HTML5", "CSS3", "GitHub Pages"],
     github: "https://github.com/PIKY-505/Geo-s-Corp",
-    link: "https://github.com/PIKY-505/Geo-s-Corp",
+    demo: "https://piky-505.github.io/Geo-s-Corp/",
   },
   {
-    title: "Red-XTART",
-    category: "Frontend Architecture",
+    title: "FXSound for Linux",
+    category: "Sistemas & Redes",
+    fork: "Raul909/FXSound_For_Linux",
     description:
-      "Plataforma web para el centro tecnológico XTART. Desarrollada con HTML5 semántico estricto, metodología BEM para estilos modulares y escalables, y sistemas de maquetación basados en Flexbox y CSS Grid.",
-    tech: ["HTML5 Semántico", "CSS3 BEM", "Flexbox", "CSS Grid"],
-    github: "https://github.com/PIKY-505/Red-XTART",
-    link: "https://github.com/PIKY-505/Red-XTART",
-  },
-  {
-    title: "WEB-PIKY-505",
-    category: "Desarrollo Web & 3D",
-    description:
-      "Portfolio interactivo de alto rendimiento con shaders WebGL en tiempo real (Three.js), animaciones reactivas con Framer Motion y arquitectura SPA optimizada en React y Vite.",
-    tech: ["React", "Vite", "Three.js", "WebGL", "Framer Motion", "SCSS"],
-    github: "https://github.com/PIKY-505/WEB-PIKY-505",
-    link: "https://github.com/PIKY-505/WEB-PIKY-505",
-  },
-  {
-    title: "PIKY-505 Environment & Tooling",
-    category: "DevOps & Seguridad",
-    description:
-      "Colección de entornos de trabajo en Linux, scripts de automatización en Bash, contenedores Docker para aislamiento de servicios y utilidades orientadas a auditorías de seguridad informática.",
-    tech: ["Linux", "Bash", "Docker", "Git", "Seguridad"],
-    github: "https://github.com/PIKY-505/PIKY-505",
-    link: "https://github.com/PIKY-505/PIKY-505",
+      "Fork del ecualizador y suite de efectos de audio FXSound para Linux, con el que sigo mejoras para Fedora.",
+    tech: ["Tauri", "Rust", "PulseAudio", "Linux"],
+    github: "https://github.com/PIKY-505/FXSound_For_Linux",
+    readme: "FXSound_For_Linux",
   },
 ];
 
-const CATEGORIES = ["Todos", "Ciberseguridad & Web", "Sistemas & Redes", "Frontend Architecture", "Desarrollo Web & 3D", "DevOps & Seguridad"];
+const CATEGORIES = ["Todos", "Ciberseguridad", "Sistemas & Redes", "Desarrollo Web"];
 
 export default function Projects() {
   const { activeModal, closeModal } = useStore();
   const [selectedCategory, setSelectedCategory] = useState("Todos");
+  const [readmeOf, setReadmeOf] = useState(null);
 
   const filteredProjects =
-    selectedCategory === "Todos"
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.category === selectedCategory);
+    selectedCategory === "Todos" ? PROJECTS : PROJECTS.filter((p) => p.category === selectedCategory);
 
   return (
     <AnimatePresence>
@@ -83,7 +134,7 @@ export default function Projects() {
             <div className="modal-header">
               <h2>
                 <FiFolder style={{ marginRight: "10px", verticalAlign: "middle" }} />
-                Proyectos Personales & Informáticos
+                Proyectos
               </h2>
               <button className="close-btn" onClick={closeModal} aria-label="Cerrar modal">
                 <FiX size={24} />
@@ -92,15 +143,16 @@ export default function Projects() {
 
             <div className="modal-content">
               <p className="modal-intro">
-                Selección de proyectos informáticos destacados que abarcan ciberseguridad, administración de sistemas, desarrollo frontend y experiencias gráficas interactivas:
+                Proyectos personales y académicos de ciberseguridad, sistemas y desarrollo web. Los privados no tienen
+                repositorio público, pero puedes leer su README cuando está disponible.
               </p>
 
-              {/* Categorías / Filtros */}
               <div className="filter-pills">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     className={`filter-pill ${selectedCategory === cat ? "active" : ""}`}
+                    aria-pressed={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
                   >
                     {cat}
@@ -109,37 +161,67 @@ export default function Projects() {
               </div>
 
               <div className="projects-grid">
-                {filteredProjects.map((p, i) => (
-                  <div key={i} className="project-card">
+                {filteredProjects.map((p) => (
+                  <div key={p.title} className="project-card">
                     <div className="project-header-row">
                       <span className="project-category">{p.category}</span>
-                      <FiCode className="project-corner-icon" />
+                      {p.private ? (
+                        <span className="project-badge">
+                          <FiLock /> Privado
+                        </span>
+                      ) : p.fork ? (
+                        <span className="project-badge" title={`Fork de ${p.fork}`}>
+                          <FiGitBranch /> Fork
+                        </span>
+                      ) : (
+                        <FiCode className="project-corner-icon" aria-hidden="true" />
+                      )}
                     </div>
 
                     <h3>{p.title}</h3>
                     <p>{p.description}</p>
 
                     <div className="tech-stack">
-                      {p.tech.map((t, idx) => (
-                        <span key={idx} className="tech-badge">
+                      {p.tech.map((t) => (
+                        <span key={t} className="tech-badge">
                           {t}
                         </span>
                       ))}
                     </div>
 
                     <div className="project-links">
-                      <a href={p.github} target="_blank" rel="noreferrer">
-                        <FiGithub /> Repositorio
-                      </a>
-                      <a href={p.link} target="_blank" rel="noreferrer">
-                        <FiExternalLink /> Ver Proyecto
-                      </a>
+                      {p.github ? (
+                        <a href={p.github} target="_blank" rel="noopener noreferrer">
+                          <FiGithub /> Repositorio
+                        </a>
+                      ) : (
+                        <span className="project-private-note">
+                          <FiLock /> Repositorio privado
+                        </span>
+                      )}
+                      {p.demo && (
+                        <a href={p.demo} target="_blank" rel="noopener noreferrer">
+                          <FiExternalLink /> Demo
+                        </a>
+                      )}
+                      {p.readme && (
+                        <button className="project-readme-btn" onClick={() => setReadmeOf(p)}>
+                          <FiFileText /> README
+                        </button>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           </motion.div>
+          <AnimatePresence>
+            {readmeOf && (
+              <Suspense fallback={null}>
+                <ReadmeViewer key={readmeOf.title} project={readmeOf} onClose={() => setReadmeOf(null)} />
+              </Suspense>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>

@@ -74,7 +74,7 @@ const LoadingScreen = ({ progress, onSkip }) => {
             <i />
             <i />
           </span>
-          <span className="titlebar-title">raven@piky-505: ~/boot</span>
+          <span className="titlebar-title">guest@piky-505: ~/boot</span>
           <button
             className="titlebar-btn"
             onClick={() => setPieceIndex((prev) => (prev + 1) % PIECES.length)}

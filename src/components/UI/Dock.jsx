@@ -5,21 +5,23 @@ function DockItem({ icon, label, onClick, className = "" }) {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div
+    <button
+      type="button"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
       onClick={onClick}
       className={`dock-item ${className}`}
-      aria-haspopup="true">
-      
-      <div className="dock-icon">{icon}</div>
+      aria-label={label}>
+      <div className="dock-icon" aria-hidden="true">{icon}</div>
 
       {isHovered && (
-        <div className="dock-label" role="tooltip">
+        <div className="dock-label" aria-hidden="true">
           {label}
         </div>
       )}
-    </div>
+    </button>
   );
 }
 

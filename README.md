@@ -29,6 +29,7 @@ src/
 │   │   └── defaults/        # Default settings per background (first render + Reset)
 │   ├── Portfolio/           # Projects, Certificates, Resume, DocViewer, theme selector
 │   └── UI/                  # Dock, LoadingScreen, AsciiPlayer, BackgroundCustomizer
+├── content/readmes/         # README snapshots shown in the Projects README viewer
 ├── lib/ascii/               # Vendored ascii-magic-art kit + pieces (MIT, see LICENSE there)
 ├── store/                   # Zustand global store (useStore.js)
 └── styles/                  # SCSS stylesheets
@@ -40,9 +41,18 @@ Edit its file in `src/components/Backgrounds/defaults/` (e.g. `glassCoins.js`). 
 object is used both on first render and by the customizer's Reset button. The background
 shown on first load is `activeBackground` in `src/store/useStore.js`.
 
+### Projects and their READMEs
+
+Projects live in `src/components/Portfolio/Projects.jsx`. Private repos get a "Privado" badge
+and no repository link. A project with `readme: "<name>"` shows `src/content/readmes/<name>.md`
+in a GitHub-style viewer (Markdown + Mermaid diagrams). Those files are snapshots: refresh
+public ones from GitHub; for private ones, remove local paths and anything sensitive first.
+Keep READMEs free of local paths, usernames, local IPs and screenshots of your machine.
+
 ### CV and certificates
 
-The original PDFs never enter the repo. `scripts/build-docs.sh [source dir]` renders them to
+The original PDFs never enter the repo: put them in `private-docs/` (git-ignored, same
+layout as the script expects) or pass another folder. `scripts/build-docs.sh [source dir]` renders them to
 watermarked WebP previews (with personal data such as phone, address and DNI blacked out) in
 `src/assets/docs/`, which `DocViewer` shows without a download link. Re-run it after updating a
 document; if the CV layout changes, adjust the redaction boxes in the script.
@@ -85,4 +95,4 @@ npm run preview
 - ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---
-© 2026 PIKY-505 // Raven. All rights reserved.
+© 2026 PIKY-505. All rights reserved.

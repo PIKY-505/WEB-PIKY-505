@@ -42,7 +42,7 @@ export default function Resume() {
               {/* Profile Header */}
               <div className="resume-hero">
                 <div className="hero-text">
-                  <h3>Piky // Raven</h3>
+                  <h3>PIKY-505</h3>
                   <p className="hero-tagline">
                     Estudiante de Ciberseguridad & Administración de Sistemas (ASIR) | Full Stack & Creative Developer
                   </p>
