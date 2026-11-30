@@ -2,6 +2,7 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiX, FiCheck, FiLayers } from "react-icons/fi";
 import { useStore } from "../../store/useStore";
+import { EXTRA_BACKGROUNDS } from "../Backgrounds/defaults/extra";
 import "../../styles/Portfolio.scss";
 
 // Animated previews (<id>.webp), recorded with scripts/capture-previews.py
@@ -74,6 +75,7 @@ const BACKGROUNDS = [
     name: "Gradiente Minimalista",
     description: "Degradado ambiental oscuro, sobrio y elegante.",
   },
+  ...EXTRA_BACKGROUNDS.map(({ id, name, description }) => ({ id, name, description })),
 ];
 
 export default function BackgroundSelector() {

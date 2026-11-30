@@ -14,6 +14,7 @@ import {
 import { DEFAULT_FAULTY_TERMINAL_CONFIG } from "../Backgrounds/defaults/faultyTerminal";
 import { DEFAULT_LETTER_GLITCH_CONFIG } from "../Backgrounds/defaults/letterGlitch";
 import { DEFAULT_SCANNER_CONFIG } from "../Backgrounds/defaults/scanner";
+import { EXTRA_BY_ID } from "../Backgrounds/defaults/extra";
 import { DEFAULT_FLOATING_LINES_CONFIG } from "../Backgrounds/defaults/floatingLines";
 import { DEFAULT_LIGHT_PILLARS_CONFIG } from "../Backgrounds/defaults/lightPillars";
 import { DEFAULT_BALLPIT_CONFIG } from "../Backgrounds/defaults/ballpit";
@@ -68,6 +69,69 @@ function SliderList({ sliders, config, onChange }) {
       />
     </React.Fragment>
   ));
+}
+
+// Generic panel for the backgrounds described in defaults/extra.js
+function ExtraControls({ controls, config, onChange }) {
+  return controls.map((ctrl) => {
+    const { type, key, label } = ctrl;
+    if (type === "slider") {
+      return (
+        <div key={key} className="section">
+          <SliderList sliders={[ctrl]} config={config} onChange={onChange} />
+        </div>
+      );
+    }
+    if (type === "toggle") {
+      return (
+        <div key={key} className="section">
+          <OptionRow options={[[true, label]]} value={config[key]} onChange={() => onChange(key, !config[key])} />
+        </div>
+      );
+    }
+    if (type === "option") {
+      return (
+        <div key={key} className="section">
+          <label>{label}</label>
+          <div className="toggles-row" style={{ flexWrap: "wrap" }}>
+            {ctrl.options.map(([v, l]) => (
+              <button
+                key={v}
+                style={{ flex: "1 1 calc(33.333% - 7px)" }}
+                className={`toggle-btn ${config[key] === v ? "active" : ""}`}
+                aria-pressed={config[key] === v}
+                onClick={() => onChange(key, v)}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      );
+    }
+    // color (one value) or colors (array prop, one picker per entry)
+    const values = type === "colors" ? config[key] : [config[key]];
+    const names = type === "colors" ? ctrl.labels : [label];
+    return (
+      <div key={key} className="section">
+        <label>{label}</label>
+        <div className="color-pickers">
+          {values.map((value, i) => (
+            <div key={i} className="color-input-wrapper">
+              <input
+                type="color"
+                aria-label={`${label} ${names[i] ?? i + 1}`}
+                value={value}
+                onChange={(e) =>
+                  onChange(key, type === "colors" ? values.map((v, j) => (j === i ? e.target.value : v)) : e.target.value)
+                }
+              />
+              <span className="hex-code">{value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  });
 }
 
 function OptionRow({ options, value, onChange }) {
@@ -132,6 +196,8 @@ const BackgroundCustomizer = ({
   setLetterGlitchConfig,
   scannerConfig,
   setScannerConfig,
+  extraConfigs = {},
+  setExtraConfig,
 }) => {
   const { activeBackground } = useStore();
 
@@ -288,6 +354,9 @@ const BackgroundCustomizer = ({
     setLetterGlitchConfig?.({ ...lgConfig, [key]: value });
   const scConfig = scannerConfig || DEFAULT_SCANNER_CONFIG;
   const updateScConfig = (key, value) => setScannerConfig?.({ ...scConfig, [key]: value });
+  const extra = EXTRA_BY_ID[activeBackground];
+  const extraConfig = extra && { ...extra.defaults, ...extraConfigs[extra.id] };
+  const updateExtraConfig = (key, value) => setExtraConfig?.(extra.id, { ...extraConfig, [key]: value });
 
   // --- RESET HANDLER ---
   const handleReset = () => {
@@ -317,6 +386,8 @@ const BackgroundCustomizer = ({
       setLetterGlitchConfig(DEFAULT_LETTER_GLITCH_CONFIG);
     } else if (activeBackground === "scanner" && setScannerConfig) {
       setScannerConfig(DEFAULT_SCANNER_CONFIG);
+    } else if (extra && setExtraConfig) {
+      setExtraConfig(extra.id, extra.defaults);
     }
   };
 
@@ -1509,6 +1580,9 @@ const BackgroundCustomizer = ({
             </div>
           </>
         )}
+
+        {/* --- REACT BITS BACKGROUNDS (defaults/extra.js) --- */}
+        {extra && <ExtraControls controls={extra.controls} config={extraConfig} onChange={updateExtraConfig} />}
 
         {/* --- SCANNER UI --- */}
         {activeBackground === "scanner" && (

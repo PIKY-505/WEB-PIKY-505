@@ -40,7 +40,9 @@ src/
 
 ### Changing a background's defaults
 
-Edit its file in `src/components/Backgrounds/defaults/` (e.g. `glassCoins.js`). That single
+Edit its file in `src/components/Backgrounds/defaults/` (e.g. `glassCoins.js`). The React Bits
+backgrounds added later share one file, `defaults/extra.js`: each entry holds its defaults and
+the controls its settings panel shows, so a new one only needs an entry there. That single
 object is used both on first render and by the customizer's Reset button. The background
 shown on first load is `activeBackground` in `src/store/useStore.js`.
 
@@ -94,7 +96,7 @@ npm run preview
 
 ## 🙏 Credits
 
-- Several backgrounds (incl. Scanner) and UI pieces in `src/components/UI/reactbits/` (PillNav, Magnet, ClickSpark, StarBorder, SpotlightCard, TiltedCard, LogoLoop) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
+- Several backgrounds (incl. Scanner and the 14 in `src/components/Backgrounds/reactbits/`, configured in `defaults/extra.js`) and UI pieces in `src/components/UI/reactbits/` (PillNav, Magnet, ClickSpark, StarBorder, SpotlightCard, TiltedCard, LogoLoop) come from [React Bits](https://reactbits.dev) (MIT + Commons Clause).
 - ASCII animations from [ascii-magic-art](https://github.com/kailashsr38/ascii-magic-art) (MIT), vendored in `src/lib/ascii/`.
 
 ---

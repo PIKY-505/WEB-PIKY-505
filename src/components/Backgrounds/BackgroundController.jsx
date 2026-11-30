@@ -15,6 +15,13 @@ const AsciiBackground = lazy(() => import("./AsciiBackground"));
 const FaultyTerminal = lazy(() => import("./FaultyTerminal"));
 const LetterGlitch = lazy(() => import("./LetterGlitch"));
 const Scanner = lazy(() => import("./Scanner"));
+import { EXTRA_BACKGROUNDS } from "./defaults/extra";
+
+// The React Bits backgrounds in defaults/extra.js: one lazy chunk each
+const EXTRA_MODULES = import.meta.glob("./reactbits/*.jsx");
+const EXTRA_COMPONENTS = Object.fromEntries(
+  EXTRA_BACKGROUNDS.map((b) => [b.id, lazy(EXTRA_MODULES[`./reactbits/${b.component}.jsx`])]),
+);
 import { AnimatePresence, motion } from "framer-motion";
 import { DEFAULT_FLOATING_LINES_CONFIG } from "./defaults/floatingLines";
 import { DEFAULT_LIGHT_PILLARS_CONFIG } from "./defaults/lightPillars";
@@ -44,6 +51,7 @@ const BackgroundController = ({
   faultyTerminalConfig,
   letterGlitchConfig,
   scannerConfig,
+  extraConfigs = {},
 }) => {
   const { activeBackground } = useStore();
 
@@ -278,6 +286,24 @@ const BackgroundController = ({
               <LetterGlitch {...DEFAULT_LETTER_GLITCH_CONFIG} {...letterGlitchConfig} />
             </motion.div>
           )}
+
+          {/* --- REACT BITS BACKGROUNDS (defaults/extra.js) --- */}
+          {EXTRA_BACKGROUNDS.filter((b) => b.id === activeBackground).map((b) => {
+            const Component = EXTRA_COMPONENTS[b.id];
+            const props = { ...b.defaults, ...extraConfigs[b.id] };
+            return (
+              <motion.div
+                key={b.id}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 1 }}
+                style={{ position: "absolute", inset: 0, background: "#000" }}
+              >
+                <Component {...props} />
+              </motion.div>
+            );
+          })}
 
           {/* --- SCANNER --- */}
           {activeBackground === "scanner" && (

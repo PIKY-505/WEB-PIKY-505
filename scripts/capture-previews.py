@@ -26,6 +26,10 @@ BACKGROUNDS = {
     "floatinglines": "sweep", "lightpillars": None, "galaxy": "sweep", "hyperspeed": None,
     "glasscoins": "sweep", "faultyterminal": "sweep", "letterglitch": "click", "scanner": "click",
     "ascii": None, "silk": None, "pixelsnow": None, "ballpit": "sweep", "gradient": None,
+    # React Bits backgrounds from src/components/Backgrounds/defaults/extra.js
+    "neonglyphs": None, "holomosaic": None, "gradientascii": "sweep", "crystalizedball": "sweep",
+    "electriclogo": "sweep", "ghostfibers": None, "lighttunnel": None, "topography": None,
+    "webthreads": "sweep", "lightfall": None, "lightrays": None, "radar": "sweep", "magicrings": None, "gridscan": None,
 }
 
 

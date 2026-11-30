@@ -20,6 +20,7 @@ import Projects from "./components/Portfolio/Projects";
 import Resume from "./components/Portfolio/Resume";
 import Certificates from "./components/Portfolio/Certificates";
 import BackgroundSelector from "./components/Portfolio/BackgroundSelector";
+import { EXTRA_BY_ID } from "./components/Backgrounds/defaults/extra";
 
 function App() {
   const {
@@ -45,6 +46,9 @@ function App() {
   const [faultyTerminalConfig, setFaultyTerminalConfig] = useState(null);
   const [letterGlitchConfig, setLetterGlitchConfig] = useState(null);
   const [scannerConfig, setScannerConfig] = useState(null);
+  // settings of the React Bits backgrounds in defaults/extra.js, keyed by background id
+  const [extraConfigs, setExtraConfigs] = useState({});
+  const setExtraConfig = useCallback((id, config) => setExtraConfigs((all) => ({ ...all, [id]: config })), []);
 
   const toggleBackgroundSettings = () => {
     if (!showBackgroundSettings) {
@@ -170,6 +174,7 @@ function App() {
               faultyTerminalConfig={faultyTerminalConfig}
               letterGlitchConfig={letterGlitchConfig}
               scannerConfig={scannerConfig}
+              extraConfigs={extraConfigs}
             />
 
             {/* MAIN HERO WELCOME OVERLAY (Visible when no modal is open) */}
@@ -218,7 +223,7 @@ function App() {
             {/* BACKGROUND CONTROLS CUSTOMIZER */}
             <AnimatePresence>
               {showBackgroundSettings &&
-                [
+                ([
                   "floatinglines",
                   "lightpillars",
                   "ballpit",
@@ -232,7 +237,7 @@ function App() {
                   "faultyterminal",
                   "letterglitch",
                   "scanner",
-                ].includes(activeBackground) && (
+                ].includes(activeBackground) || EXTRA_BY_ID[activeBackground]) && (
                   <motion.div
                     // opacity only: a transform here would trap the panel's position:fixed
                     // inside this wrapper (on mobile it ended up off-screen)
@@ -270,6 +275,8 @@ function App() {
                         setLetterGlitchConfig={setLetterGlitchConfig}
                         scannerConfig={scannerConfig}
                         setScannerConfig={setScannerConfig}
+                        extraConfigs={extraConfigs}
+                        setExtraConfig={setExtraConfig}
                       />
                     </div>
                   </motion.div>
