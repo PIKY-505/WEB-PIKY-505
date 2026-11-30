@@ -10,8 +10,15 @@
       import BackgroundController from "../src/components/Backgrounds/BackgroundController.jsx";
       import { useStore } from "../src/store/useStore.js";
 
+      // Preview-only tweaks: these two are deliberately faint on the site (they sit behind
+      // text), which reads as almost black in a small thumbnail.
+      const PREVIEW_PROPS = {
+        letterGlitchConfig: { baseOpacity: 0.6, glitchAmount: 0.7 },
+        asciiConfig: { opacity: 1 },
+      };
+
       useStore.getState().setBackground(new URLSearchParams(location.search).get("bg"));
-      createRoot(document.getElementById("root")).render(React.createElement(BackgroundController, {}));
+      createRoot(document.getElementById("root")).render(React.createElement(BackgroundController, PREVIEW_PROPS));
     </script>
   </body>
 </html>
