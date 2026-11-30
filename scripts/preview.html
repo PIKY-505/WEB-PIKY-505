@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Harness for scripts/capture-previews.py: renders one background, no UI. -->
+<html>
+  <body style="margin: 0; background: #000; overflow: hidden">
+    <div id="root" style="position: fixed; inset: 0"></div>
+    <script type="module">
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+      import "../style.css";
+      import BackgroundController from "../src/components/Backgrounds/BackgroundController.jsx";
+      import { useStore } from "../src/store/useStore.js";
+
+      useStore.getState().setBackground(new URLSearchParams(location.search).get("bg"));
+      createRoot(document.getElementById("root")).render(React.createElement(BackgroundController, {}));
+    </script>
+  </body>
+</html>

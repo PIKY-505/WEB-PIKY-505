@@ -19,12 +19,14 @@ A high-performance personal portfolio web application showcasing IT projects, ce
 
 ```text
 scripts/
-└── build-docs.sh            # Private CV/certificate PDFs -> watermarked, low-res WebP previews
+├── build-docs.sh            # Private CV/certificate PDFs -> watermarked, low-res WebP previews
+├── capture-previews.py      # Records the animated theme previews (src/assets/img/bkg/*.webp)
+└── preview.html             # Harness used by capture-previews.py (one background, no UI)
 src/
 ├── assets/
 │   ├── brand/               # Braille raven (dock logo + favicon)
 │   ├── docs/                # Generated previews (output of build-docs.sh)
-│   └── img/bkg/             # Background preview GIFs
+│   └── img/bkg/             # Animated background previews (<id>.webp)
 ├── components/
 │   ├── Backgrounds/         # One component per background, lazy-loaded by BackgroundController
 │   │   └── defaults/        # Default settings per background (first render + Reset)
