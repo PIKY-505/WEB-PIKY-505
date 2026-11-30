@@ -32,10 +32,9 @@ body {
 .portfolio-hero-banner {
   pointer-events: auto;
   max-width: 640px;
-  background: rgba(8, 8, 12, 0.78);
+  /* no backdrop-filter: blurring a live WebGL canvas behind it costs a full-screen blur every frame */
+  background: rgba(8, 8, 12, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   padding: 2.5rem 2rem;
   border-radius: 4px;
   text-align: center;

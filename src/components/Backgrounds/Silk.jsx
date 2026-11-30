@@ -139,7 +139,7 @@ const Silk = ({
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       frameloop="always"
       resize={{ debounce: 0 }} // FIX: Respuesta inmediata al cambio de tamaño
       // ESTILO AÑADIDO: Para que funcione como fondo

@@ -13,4 +13,5 @@ export const DEFAULT_FAULTY_TERMINAL_CONFIG = {
   glow: 0.5,
   chromaticAberration: 0,
   mouseReact: true,
+  dpr: 1, // render at 1x (HiDPI screens would shade 4x the pixels)
 };

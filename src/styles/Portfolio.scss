@@ -4,9 +4,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  /* more opaque instead of backdrop-filter: blur, which re-blurs the live background every frame */
+  background: rgba(0, 0, 0, 0.92);
   z-index: 1000;
   display: flex;
   justify-content: center;

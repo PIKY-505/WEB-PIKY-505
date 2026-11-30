@@ -10,4 +10,5 @@ export const DEFAULT_LETTER_GLITCH_CONFIG = {
   speed: 1,
   flow: 0.5,
   interactive: true,
+  dpr: 1, // render at 1x (HiDPI screens would shade 4x the pixels)
 };

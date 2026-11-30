@@ -18,6 +18,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Glifos de Neón",
     description: "Lluvia de glifos en un túnel 3D con estelas y brillo de neón.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       colors: ["#ffffff", "#e4e4e7", "#a1a1aa", "#d4d4d8", "#71717a"],
       cellSize: 16, speed: 0.15, density: 0.1, glow: 0.75, flicker: 0.5, trails: 0.25, tilt: 25,
       mouseInteraction: false, burstOnClick: false,
@@ -36,6 +37,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Mosaico Holográfico",
     description: "Teselas metálicas con reflejo holográfico que ondulan como una ola.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       color: "#0a0a0c", metalColor: "#e8ebf1", spectrum: "pearl", filter: "none",
       tileSize: 1, gap: 0.08, intensity: 1.25, glitter: 0.85, swirl: 1, speed: 0.5, saturation: 0.1,
       mouseInteraction: false, flipOnClick: false,
@@ -56,6 +58,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Degradado ASCII",
     description: "Degradados suaves dibujados con caracteres que se revuelven bajo el cursor.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       colors: ["#18181b", "#f4f4f5", "#a1a1aa", "#52525b"], shape: "horizon",
       cellSize: 18, density: 0.8, glow: 0.2, speed: 1, flow: 0.5,
       mouseInteraction: true, clickEffect: "none",
@@ -104,6 +107,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Fibras Fantasma",
     description: "Haces de fibras luminosas que se enrollan en capas con profundidad de campo.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       glowColor: "#d4d4d8", fiberStyle: "dots", gradient: "depth",
       speed: 0.5, threads: 72, layers: 3, twist: 1.2, glow: 0.8, brightness: 1,
       mouseInteraction: false, pulseOnClick: false,
@@ -123,6 +127,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Túnel de Luz",
     description: "Túnel de cables con pulsos de luz que viajan hacia el fondo.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       cableColor: "#ffffff", pulseColor: "#ffffff", flowDirection: "inward",
       speed: 0.1, cableCount: 56, pulseSpeed: 2, waviness: 0.3, glow: 1, brightness: 1, colorVariance: false,
       mouseInteraction: false, clickSurge: false,
@@ -141,6 +146,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Topografía",
     description: "Curvas de nivel de un terreno que se desplaza en perspectiva.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       color: "#e4e4e7", direction: "forward", lineCount: 22, elevation: 1, speed: 0.25, glow: 0.6, tilt: 32,
       mouseInteraction: false, clickEffect: "none",
     },
@@ -159,6 +165,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Hilos de Red",
     description: "Hilos de luz entrelazados con nodos, como una red en tensión.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       colors: ["#ffffff", "#a1a1aa"], coreColor: "#ffffff",
       threadCount: 6, speed: 0.2, frequency: 5, spread: 0.18, brightness: 0.6,
       mouseInteraction: true, pulseOnClick: false,
@@ -176,6 +183,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Lluvia de Luz",
     description: "Estelas de luz que caen hacia la cámara con destellos y bloom.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       colors: ["#ffffff"], backgroundColor: "#18181b",
       speed: 0.3, streakCount: 2, density: 0.6, glow: 1, zoom: 3, bloom: 0.35,
       mouseInteraction: false, holdToWarp: false,
@@ -193,6 +201,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Rayos de Luz",
     description: "Rayos de luz volumétricos que entran desde un borde, con halo y bruma.",
     defaults: {
+      maxDevicePixelRatio: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       raysOrigin: "top-center", raysColor: "#ffffff",
       raysSpeed: 1, lightSpread: 0.5, rayLength: 3, intensity: 1, glow: 0.6, haze: 0.25, pulsating: false,
       followMouse: false, cursorShadow: false, clickPulse: false,
@@ -216,6 +225,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Radar",
     description: "Pantalla de radar con barrido, anillos, retícula y blancos.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       color: "#e4e4e7", mode: "sweep", speed: 1, ringCount: 6, spokeCount: 12, targets: 6, trail: 0.35, glow: 1,
       mouseInteraction: true,
     },
@@ -232,6 +242,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Anillos Mágicos",
     description: "Anillos concéntricos que laten y se expanden con brillo.",
     defaults: {
+      maxDevicePixelRatio: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       color: "#ffffff", colorTwo: "#71717a", motion: "pulse", ringCount: 6, speed: 1, lineThickness: 2, glow: 1,
       followMouse: false, clickBurst: false,
     },
@@ -249,6 +260,7 @@ export const EXTRA_BACKGROUNDS = [
     name: "Escaneo de Rejilla",
     description: "Sala de rejilla 3D barrida por un haz de escaneo.",
     defaults: {
+      dpr: 1, // render at 1x: HiDPI screens would shade 4x the pixels for little visible gain
       linesColor: "#3f3f46", scanColor: "#ffffff", lineStyle: "solid", scanDirection: "forward",
       cells: 8, scanDuration: 2.4, depth: 3, glow: 0.6,
       interactive: false, clickEffect: "none", enableWebcam: false,

@@ -10,5 +10,5 @@ export const DEFAULT_LIGHT_PILLARS_CONFIG = {
   pillarRotation: 293,
   interactive: false,
   glowAmount: 0.002,
-  quality: "high",
+  quality: "medium", // "high" runs 80 raymarch steps per pixel; medium looks nearly the same
 };

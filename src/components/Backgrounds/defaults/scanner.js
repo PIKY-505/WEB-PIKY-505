@@ -12,4 +12,5 @@ export const DEFAULT_SCANNER_CONFIG = {
   scanline: true,
   mouseInteraction: true,
   clickEffect: "ping",
+  dpr: 1, // render at 1x (HiDPI screens would shade 4x the pixels)
 };

@@ -343,7 +343,7 @@ const Hyperspeed = ({ effectOptions = DEFAULT_HYPERSPEED_CONFIG }) => {
           container.offsetHeight,
           false,
         );
-        this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
         this.composer = new EffectComposer(this.renderer);
         container.append(this.renderer.domElement);
 

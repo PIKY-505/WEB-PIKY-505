@@ -183,7 +183,7 @@ class x {
     } else if (this.minPixelRatio && e < this.minPixelRatio) {
       e = this.minPixelRatio;
     }
-    this.renderer.setPixelRatio(Math.min(e, 2));
+    this.renderer.setPixelRatio(Math.min(e, 1.5));
     this.size.pixelRatio = e;
   }
   get postprocessing() {
