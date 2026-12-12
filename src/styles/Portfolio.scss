@@ -615,6 +615,7 @@
       color: #77777f;
     }
 
+    .project-doc-btn,
     .project-readme-btn {
       display: inline-flex;
       align-items: center;
@@ -636,6 +637,19 @@
         text-decoration: underline;
       }
     }
+
+    .project-doc-btn {
+      margin-left: 0;
+    }
+  }
+
+  .project-pi {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8a8a94;
   }
 }
 
