@@ -3,3 +3,5 @@ dist/
 .env
 cheetsheat.md
 private-docs/
+.claude
+CLAUDE.MD
