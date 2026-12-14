@@ -265,8 +265,6 @@ const LightPillars = ({
     }
 
     let lastTime = performance.now();
-    const targetFPS = effectiveQuality === "low" ? 30 : 60;
-    const frameTime = 1000 / targetFPS;
 
     const animate = (currentTime) => {
       if (
@@ -277,18 +275,17 @@ const LightPillars = ({
       )
         return;
 
-      const deltaTime = currentTime - lastTime;
+      // Frame pacing comes from src/lib/frameCap.js (a local cap on top of it stuttered). Advance by
+      // elapsed time: 0.96/s is the old 0.016 per frame at 60 fps. Capped so a hidden tab doesn't jump.
+      const dt = Math.min(Math.max(currentTime - lastTime, 0), 100) / 1000;
+      lastTime = currentTime;
+      timeRef.current += dt * 0.96 * rotationSpeed;
+      const t = timeRef.current;
+      materialRef.current.uniforms.uTime.value = t;
+      materialRef.current.uniforms.uRotCos.value = Math.cos(t * 0.3);
+      materialRef.current.uniforms.uRotSin.value = Math.sin(t * 0.3);
 
-      if (deltaTime >= frameTime) {
-        timeRef.current += 0.016 * rotationSpeed;
-        const t = timeRef.current;
-        materialRef.current.uniforms.uTime.value = t;
-        materialRef.current.uniforms.uRotCos.value = Math.cos(t * 0.3);
-        materialRef.current.uniforms.uRotSin.value = Math.sin(t * 0.3);
-
-        rendererRef.current.render(sceneRef.current, cameraRef.current);
-        lastTime = currentTime - (deltaTime % frameTime);
-      }
+      rendererRef.current.render(sceneRef.current, cameraRef.current);
 
       rafRef.current = requestAnimationFrame(animate);
     };

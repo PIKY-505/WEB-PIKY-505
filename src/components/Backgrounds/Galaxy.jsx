@@ -230,19 +230,12 @@ const Galaxy = ({
     const mesh = new Mesh(gl, { geometry, program });
     let animateId;
 
-    let lastTime = 0;
-    const fps = 30;
-    const interval = 1000 / fps;
-
+    // Frame pacing comes from src/lib/frameCap.js; a local 30 fps cap on top of it stuttered.
+    // Motion is driven by the timestamp, so it is the same speed at any frame rate.
     function update(t) {
       animateId = requestAnimationFrame(update);
 
       if (!ctnDom.current || !programRef.current) return;
-
-      const delta = t - lastTime;
-      if (delta < interval) return;
-
-      lastTime = t - (delta % interval);
 
       const {
         starSpeed: currentStarSpeedProp,

@@ -1,8 +1,8 @@
 node_modules/
 dist/
 .env
+*.log
 cheetsheat.md
 private-docs/
-.claude
-CLAUDE.MD
-scripts
+.claude/
+CLAUDE.md

@@ -1,3 +1,4 @@
+import './lib/frameCap' // must run before anything schedules an animation frame
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'

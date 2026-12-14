@@ -5,8 +5,12 @@ import docSizes from "../../assets/docs/sizes.json";
 import piSizes from "../../assets/docs/pi/sizes.json";
 
 const sizes = { ...docSizes, ...piSizes };
-const urls = import.meta.glob("../../assets/docs/**/*.webp", { eager: true, import: "default" });
-export const pageUrl = (name) => urls[`../../assets/docs/${name}.webp`];
+// CV/certificates: few pages, bundled from src/assets/docs
+const urls = import.meta.glob("../../assets/docs/*.webp", { eager: true, import: "default" });
+// Intermodular pages (~700) live in public/docs/pi: plain static files, fetched only when shown.
+// Globbing them eagerly made the dev server load every page as a module on startup.
+export const pageUrl = (name) =>
+  name.startsWith("pi/") ? `${import.meta.env.BASE_URL}docs/${name}.webp` : urls[`../../assets/docs/${name}.webp`];
 
 // Pages of one intermodular project document (from scripts/build-pi-docs.py), e.g. piPages("geos")
 export const piPages = (stem) => Object.keys(piSizes).filter((k) => k.slice(3, -4) === stem); // "pi/<stem>-001"

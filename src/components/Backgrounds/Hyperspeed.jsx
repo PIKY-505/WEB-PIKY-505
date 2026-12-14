@@ -406,12 +406,15 @@ const Hyperspeed = ({ effectOptions = DEFAULT_HYPERSPEED_CONFIG }) => {
         this.onTouchEnd = this.onTouchEnd.bind(this);
         this.onContextMenu = this.onContextMenu.bind(this);
 
-        window.addEventListener("resize", this.onWindowResize.bind(this));
+        // bound once so dispose() removes this same listener
+        this.onWindowResize = this.onWindowResize.bind(this);
+        window.addEventListener("resize", this.onWindowResize);
       }
 
       onWindowResize() {
         const width = this.container.offsetWidth;
         const height = this.container.offsetHeight;
+        if (!width || !height) return;
 
         this.renderer.setSize(width, height);
         this.camera.aspect = width / height;
@@ -598,7 +601,7 @@ const Hyperspeed = ({ effectOptions = DEFAULT_HYPERSPEED_CONFIG }) => {
           this.scene.clear();
         }
 
-        window.removeEventListener("resize", this.onWindowResize.bind(this));
+        window.removeEventListener("resize", this.onWindowResize);
         if (this.container) {
           this.container.removeEventListener("mousedown", this.onMouseDown);
           this.container.removeEventListener("mouseup", this.onMouseUp);
@@ -1169,7 +1172,12 @@ const Hyperspeed = ({ effectOptions = DEFAULT_HYPERSPEED_CONFIG }) => {
       const canvas = renderer.domElement;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
-      const needResize = canvas.width !== width || canvas.height !== height;
+      // detached or collapsed while switching backgrounds: keep the last size (0 makes empty framebuffers)
+      if (!width || !height) return false;
+      // canvas.width is in device pixels; comparing it with CSS pixels resized every frame when pixelRatio > 1
+      const ratio = renderer.getPixelRatio();
+      const needResize =
+        canvas.width !== Math.floor(width * ratio) || canvas.height !== Math.floor(height * ratio);
       if (needResize) {
         setSize(width, height, false);
       }
