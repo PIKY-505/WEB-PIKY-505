@@ -1,4 +1,5 @@
-// NeonGlyphs from React Bits (reactbits.dev, NeonGlyphs-JS-CSS), MIT + Commons Clause. Unmodified apart from this header (replaces 'use client').
+// NeonGlyphs from React Bits (reactbits.dev, NeonGlyphs-JS-CSS), MIT + Commons Clause. Changes: this header (replaces 'use client'),
+// the scene shader skips empty cells early, and the scene is redrawn one horizontal band per frame (SCENE_SLICES).
 
 import { useEffect, useRef, useState } from 'react';
 
@@ -9,6 +10,10 @@ const MAX_CLICKS = 4;
 const MAX_STEPS = 56;
 const MAX_RENDER_DIM = 2400;
 const BLOOM_LEVELS = 6;
+// The ray-marched scene is ~95% of the GPU cost (~35 ms a frame at 1080p on an integrated GPU, after the early skip below).
+// Everything in it moves slowly (glyphs fade in over seconds, swap a few times a second), so each
+// frame redraws one of 6 horizontal bands of it; bloom, trails and the final image still update every frame.
+const SCENE_SLICES = 6;
 const INTRO_SECONDS = 2.4;
 const CLICK_SECONDS = 1.6;
 const ATLAS_CELL = 64;
@@ -109,20 +114,32 @@ void main() {
   float depthScale = uFocal * uRes.y * uCell / max(-rd.z, 0.05);
   vec3 flow = vec3(0.9 * sin(uTime * 0.05), uTime * 0.22, 0.6 * sin(uTime * 0.037));
   vec3 accum = vec3(0.0);
+  // Only hover and click bursts can light an empty cell: without them an empty cell is skipped
+  // before its intro, colour and glyph work (most cells are empty at the usual densities).
+  bool effects = uHover.w > 0.001 || uClicks[0].w > 0.0;
+  float lastLayer = -1e9;
+  vec2 layerShift = vec2(0.0);
+  L -= dL;
 
   for (int i = 0; i < ${MAX_STEPS}; i++) {
     if (float(i) >= count) break;
+    L += dL;
     float tt = t + float(i) * stepLen;
     float layer = floor(L.z);
-    vec3 Lp = L + vec3(h21(vec2(layer, 5.3) + uSeed), h21(vec2(layer, 8.1) + uSeed), 0.0) - flow;
+    if (layer != lastLayer) {
+      lastLayer = layer;
+      layerShift = vec2(h21(vec2(layer, 5.3) + uSeed), h21(vec2(layer, 8.1) + uSeed));
+    }
+    vec3 Lp = L + vec3(layerShift, 0.0) - flow;
     vec3 cell = floor(Lp);
+    float cycle = uTime * (0.06 + 0.07 * h31(cell + uSeed + 2.7)) + h31(cell + uSeed + 4.9);
+    float slot = floor(cycle);
+    vec3 id = cell + slot * 31.0;
+    bool present = h31(id + uSeed + 13.7) < uDensity;
+    if (!present && !effects) continue;
     float appear = clamp((uIntro - abs(cell.x) * 0.012 - abs(cell.y) * 0.016 - h31(cell + uSeed + 19.0) * 0.7) / 0.35, 0.0, 1.0);
     if (appear > 0.0) {
-      float cycle = uTime * (0.06 + 0.07 * h31(cell + uSeed + 2.7)) + h31(cell + uSeed + 4.9);
-      float slot = floor(cycle);
       float phase = cycle - slot;
-      vec3 id = cell + slot * 31.0;
-      bool present = h31(id + uSeed + 13.7) < uDensity;
       float power = present ? (1.0 + 1.6 * h31(id + uSeed + 9.0)) * smoothstep(0.0, 0.2, phase) * (1.0 - smoothstep(0.7, 1.0, phase)) : 0.0;
       vec3 color = pick(h31(id + uSeed + 3.0));
       float rate = 4.0;
@@ -139,6 +156,7 @@ void main() {
         }
       }
       for (int c = 0; c < ${MAX_CLICKS}; c++) {
+        if (!effects) break;
         vec4 click = uClicks[c];
         if (click.w <= 0.0) continue;
         float reach = length(cell.xy + 0.5 - click.xy) - click.z * 16.0;
@@ -181,7 +199,6 @@ void main() {
         }
       }
     }
-    L += dL;
   }
 
   outColor = vec4(accum * 0.3 * uBrightness, 1.0);
@@ -560,6 +577,7 @@ const NeonGlyphs = ({
       atlasKey: '',
       targets: null,
       flip: 0,
+      slice: 0,
       fresh: true,
       pointer: { x: 0, y: 0, inside: false },
       hover: { x: 0, y: 0, vx: 0, vy: 0, presence: 0, placed: false },
@@ -761,7 +779,16 @@ const NeonGlyphs = ({
       });
       gl.uniform4fv(u.uClicks, clickData);
       gl.uniform1f(u.uIntro, state.intro);
+      // A fresh target or a one-off redraw (resize, settings change: dt 0) gets the whole scene at once.
+      if (!state.fresh && dt > 0) {
+        const band = (state.slice = (state.slice + 1) % SCENE_SLICES);
+        const y0 = Math.floor((band * targets.scene.height) / SCENE_SLICES);
+        const y1 = Math.floor(((band + 1) * targets.scene.height) / SCENE_SLICES);
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(0, y0, targets.scene.width, y1 - y0);
+      }
       draw(scene, targets.scene, targets.scene.width, targets.scene.height);
+      gl.disable(gl.SCISSOR_TEST);
 
       let source = targets.scene;
       targets.levels.forEach(level => {
