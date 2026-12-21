@@ -64,6 +64,8 @@ document; if the CV layout changes, adjust the redaction boxes in the script.
 
 ## 💻 Getting Started
 
+Requires Node.js 20.19 or newer (`.nvmrc` pins 22, the version CI uses).
+
 ### 1. Install Dependencies
 ```bash
 npm install
@@ -85,6 +87,15 @@ Optimized static files will be generated in the `dist/` directory.
 ```bash
 npm run preview
 ```
+
+## 🚢 Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes
+`dist/` to GitHub Pages at <https://piky-505.github.io/WEB-PIKY-505/>. Pull requests run
+`ci.yml` (install + build) first, so a broken build is caught before it is merged.
+
+The site is served from a sub-path, so `base` in `vite.config.js` must stay `/WEB-PIKY-505/`
+(change it if the repository is renamed). `npm run preview` serves the build under the same path.
 
 ## 📜 Featured Sections
 
