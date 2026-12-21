@@ -24,13 +24,13 @@ const PROJECTS = [
     readme: "AetherHub",
   },
   {
-    title: "Agent Bug Bounty",
-    repo: "Agent-Bug-Bounty",
+    title: "ALLMIND",
+    repo: "ALLMIND",
     category: "Ciberseguridad",
     private: true,
     description:
-      "Framework agéntico de investigación de seguridad: máquina de estados AsyncIO que orquesta herramientas de recon y verificación con LLMs, cortacircuitos ante WAF y revisión humana obligatoria antes de reportar.",
-    tech: ["Python", "AsyncIO", "LLM", "MCP", "Recon"],
+      "Sistema propio de bug bounty en un monorepo: RECON (el antiguo Agent Bug Bounty, máquina de estados AsyncIO que orquesta el recon con LLMs y cortacircuitos ante WAF), ARTEX (fase activa en sandbox con aprobación humana) y VAULT (resultados y metodologías).",
+    tech: ["Python", "AsyncIO", "LLM", "MCP", "Docker", "Recon"],
     readme: "Agent-Bug-Bounty",
   },
   {
