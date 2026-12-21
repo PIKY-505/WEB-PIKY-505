@@ -88,10 +88,10 @@ npm run preview
 
 ## 📜 Featured Sections
 
-- **Projects**: Comprehensive catalog of featured software and infrastructure projects (TROYANET, Geo-s-Corp, Red-XTART, WEB-PIKY-505, PIKY-505 tooling) with GitHub repository links and stack tags.
+- **Projects**: Catalog grouped by category (Ciberseguridad, Sistemas & Redes, Web...), from security tooling (AETHER, ALLMIND) and infrastructure (HOME-LAB, Fedora-Conf, the ASIR intermodular projects) to web work (TROYANET, Red-XTART, Geo-s-Corp). Public repos link to GitHub; private ones get a "Privado" badge, and several open their README in the built-in viewer.
 - **Certificates**: Fortinet, Cisco Networking Academy and Accenture certificates, viewable as protected previews.
 - **Resume**: Technical background, education and skills, plus a protected preview of the full CV.
-- **Visual Themes**: Switch between interactive real-time backgrounds (Floating Lines, Light Pillars, Galaxy, Hyperspeed, Glass Coins, Faulty Terminal, Letter Glitch, ASCII Art, Silk, Pixel Snow, Ballpit, Gradient), each with its own settings panel.
+- **Visual Themes**: Switch between interactive real-time backgrounds (Floating Lines, Light Pillars, Galaxy, Hyperspeed, Glass Coins, Faulty Terminal, Letter Glitch, ASCII Art, Silk, Pixel Snow, Ballpit, Gradient, Scanner, plus 14 React Bits effects such as Lightfall, Radar, Grid Scan and Web Threads), each with its own settings panel.
 - **Loading screen**: Terminal-style boot log with a live ASCII animation; skippable with Enter/Esc.
 
 ## 🙏 Credits
