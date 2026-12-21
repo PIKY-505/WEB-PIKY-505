@@ -14,8 +14,8 @@
     "url": "git+https://github.com/PIKY-505/WEB-PIKY-505.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "PIKY-505",
+  "license": "UNLICENSED",
   "bugs": {
     "url": "https://github.com/PIKY-505/WEB-PIKY-505/issues"
   },
@@ -38,5 +38,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
     "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20.19"
   }
 }
